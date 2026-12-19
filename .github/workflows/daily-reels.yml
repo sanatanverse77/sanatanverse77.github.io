@@ -83,6 +83,9 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_AUTO_PUBLISH: ${{ vars.IG_AUTO_PUBLISH || 'false' }}
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           ENABLE_FREE_AI_IMAGES: ${{ vars.ENABLE_FREE_AI_IMAGES || 'true' }}
         run: |
           SLOTS="${{ github.event.inputs.slots || '2' }}"
@@ -106,7 +109,7 @@ jobs:
         run: |
           git config user.name "SanatanVerse Bot"
           git config user.email "bot@sanatanverse.local"
-          git add docs/data/catalog.json docs/previews/
+          git add -A docs/data/catalog.json docs/previews/
           if git diff --cached --quiet; then
             echo "No dashboard changes to commit."
           else

@@ -1,0 +1,71 @@
+name: Cleanup Expired Reels (48h Auto-Delete)
+
+on:
+  schedule:
+    # Runs every 6 hours to auto-delete web content older than 48 hours
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytz
+        run: pip install --no-cache-dir pytz
+
+      - name: Delete reels & preview media older than 48 hours
+        run: python scripts/cleanup_expired.py
+
+      - name: Commit cleanup changes
+        id: commit_step
+        run: |
+          git config user.name "SanatanVerse Bot"
+          git config user.email "bot@sanatanverse.local"
+          git add -A docs/data/catalog.json docs/previews/
+          if git diff --cached --quiet; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "No expired items to remove."
+          else
+            git commit -m "chore(cleanup): auto-delete reels older than 48 hours"
+            git pull --rebase origin main || true
+            git push origin main
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+
+  deploy-dashboard:
+    needs: cleanup
+    if: always()
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest dashboard
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload dashboard artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Deploy updated dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4

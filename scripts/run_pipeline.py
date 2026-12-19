@@ -19,6 +19,7 @@ from generate_content import (
 )
 from generate_visuals import render_scene_images
 from generate_voice import generate_audio_track
+from cleanup_expired import prune_expired_reels, RETENTION_HOURS
 from meta_publisher import publish_to_meta_drafts
 from render_video import render_reel_mp4
 
@@ -111,19 +112,13 @@ def main() -> int:
         catalog.setdefault("reels", []).insert(0, rec)
         save_catalog(catalog)
 
-    # Keep catalog bounded to latest 60 reels (30 days x 2/day)
-    catalog["reels"] = catalog["reels"][:60]
+    # Auto-delete any content older than 48 hours (removes catalog entry + preview files)
+    removed = prune_expired_reels(catalog, RETENTION_HOURS)
+    if removed:
+        print(f"[cleanup] Auto-deleted {removed} reel(s) older than {RETENTION_HOURS}h.")
     prune_old_preview_videos(catalog, keep_videos=6)
     catalog["upcoming_events"] = get_upcoming_events(now.date(), max_days=60)
     catalog["last_updated_ist"] = now.strftime("%Y-%m-%d %H:%M IST")
-    catalog["stats"] = {
-        "total_generated": len(catalog["reels"]),
-        "event_reels": sum(1 for r in catalog["reels"] if r.get("type") == "event_explainer"),
-        "devotional_reels": sum(1 for r in catalog["reels"] if r.get("type") == "devotional_visual"),
-        "fb_drafts_uploaded": sum(
-            1 for r in catalog["reels"] if r.get("publish", {}).get("facebook", {}).get("status") == "draft_uploaded"
-        ),
-    }
     save_catalog(catalog)
 
     print(f"\n[done] Generated {len(new_records)} reel(s). Catalog updated: {CATALOG_PATH}")

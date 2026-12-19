@@ -1,4 +1,4 @@
-"""Select upcoming spiritual event or devotional theme and generate metadata/script."""
+"""Select upcoming spiritual event or devotional theme and generate metadata, script & 4 scene prompts."""
 
 from __future__ import annotations
 
@@ -17,6 +17,8 @@ EVENTS_PATH = ROOT / "config" / "spiritual_events_2026_2027.json"
 THEMES_PATH = ROOT / "config" / "devotional_themes.json"
 CATALOG_PATH = ROOT / "docs" / "data" / "catalog.json"
 IST = pytz.timezone("Asia/Kolkata")
+IG_HANDLE = "@sanatanverse23"
+RETENTION_HOURS = 48
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -78,6 +80,56 @@ def pick_devotional_theme(today: dt.date, slot: int, used_theme_ids: list[str]) 
     return dict(pool[seed % len(pool)])
 
 
+def default_event_scene_prompts(event: dict[str, Any]) -> list[str]:
+    """Generate 4 story-matched visual prompts for any Hindu festival/event."""
+    ev_id = event.get("id", "")
+    deity = event.get("deity", "Lord Vishnu")
+    name_en = event.get("name_en", "Hindu Festival")
+
+    if "mokshada" in ev_id or "geeta" in ev_id:
+        return [
+            "Epic cinematic Indian devotional art of Lord Shri Krishna giving divine Bhagavad Gita teachings (updesh) to warrior Arjuna on ornate golden chariot at Kurukshetra, radiant golden sunbeams, vertical 9:16, no text, no watermark",
+            "Glowing ancient open Bhagavad Gita sacred scripture resting on ornate wooden stand inside serene carved temple illuminated by golden light rays and warm brass diyas, ultra detailed, vertical 9:16, no text, no watermark",
+            "Traditional Indian devotee hands lighting a glowing pure ghee brass diya lamp beside sacred green Tulsi plant in temple courtyard at twilight, warm golden glow and petals, vertical 9:16, no text, no watermark",
+            "Majestic blue-skinned Lord Vishnu seated peacefully in radiant celestial Vaikuntha temple surrounded by blooming golden lotus flowers and divine cosmic light, vertical 9:16, no text, no watermark",
+        ]
+    if "shivratri" in ev_id:
+        return [
+            "Majestic Lord Shiva meditating in serene golden aura on Mount Kailash under starry night sky and crescent moon, glowing Trishul beside him, cinematic devotional art, vertical 9:16, no text, no watermark",
+            "Close-up of sacred ancient Shivling being offered pure water, milk, and green belpatra leaves bathed in warm golden temple sunlight and incense smoke, vertical 9:16, no text, no watermark",
+            "Epic cosmic Shiva Tandav dance amid swirling emerald and crimson smoke with glowing golden Sri Yantra halo behind, dramatic devotional digital art, vertical 9:16, no text, no watermark",
+            "Glowing brass temple diyas illuminated around sacred Shiva shrine at midnight during Maha Shivratri celebration, reverent mystical atmosphere, vertical 9:16, no text, no watermark",
+        ]
+    if "sankranti" in ev_id:
+        return [
+            "Radiant golden Hindu Sun God Surya Dev riding celestial seven-horse chariot across glowing sunrise sky, epic devotional Indian painting, vertical 9:16, no text, no watermark",
+            "Devotee offering water arghya from gleaming copper kalash pot facing rising golden morning sun over sacred river Ganga, sparkling sunbeams, vertical 9:16, no text, no watermark",
+            "Traditional brass platter with sacred sesame seeds (til), jaggery (gur), marigold flowers, and glowing earthen diya for Makar Sankranti puja, warm golden tones, vertical 9:16, no text, no watermark",
+            "Peaceful glowing Indian temple ghats at golden sunrise with flying sky lanterns and warm morning rays reflecting on calm sacred river, vertical 9:16, no text, no watermark",
+        ]
+    if "holi" in ev_id:
+        return [
+            "Divine Radha and Shri Krishna celebrating joyful Holi with vibrant organic gulal colors floating in warm golden sunlight in Vrindavan courtyard, cinematic devotional painting, vertical 9:16, no text, no watermark",
+            "Young devotee Prahlad meditating serenely with folded hands amidst glowing protective golden divine aura honoring Lord Narasimha devotion, warm epic painting, vertical 9:16, no text, no watermark",
+            "Close-up of colorful natural saffron, crimson, and marigold flower petals arranged around sacred brass diya for Holi puja, glowing festive art, vertical 9:16, no text, no watermark",
+            "Grand illuminated Vrindavan temple bathed in gentle sunset rays and swirling golden flower petals, joyful spiritual harmony, vertical 9:16, no text, no watermark",
+        ]
+    if "ram-navami" in ev_id or "vijaya" in ev_id:
+        return [
+            "Majestic glowing Lord Shri Ram standing serenely in grand golden Ayodhya temple holding sacred bow and arrow, warm radiant divine light, epic Indian devotional art, vertical 9:16, no text, no watermark",
+            "Devoted Lord Hanuman bowing humbly before radiant Lord Shri Ram, Maa Sita, and Lakshman inside glowing golden royal palace, deeply reverent painting, vertical 9:16, no text, no watermark",
+            "Open sacred Ramcharitmanas scripture beside glowing brass diya, red tilak, and fresh marigold flowers on temple altar, warm golden lighting, vertical 9:16, no text, no watermark",
+            "Grand glowing illuminated Ayodhya Ram Mandir skyline at twilight lit with thousands of golden earthen lamps reflecting on Sarayu river, vertical 9:16, no text, no watermark",
+        ]
+    # Universal devotional festival 4-scene arc
+    return [
+        f"Majestic glowing cinematic Indian devotional painting of {deity} honoring {name_en}, radiant golden aura inside ornate carved ancient temple, vertical 9:16, no text, no watermark",
+        f"Close-up of traditional Hindu puja offerings — glowing brass ghee diya, yellow marigold flowers, sacred Tulsi leaves, and golden incense smoke, warm devotional light, vertical 9:16, no text, no watermark",
+        f"Serene glowing ancient temple courtyard filled with golden sunlight rays, floating lotus petals, and warm spiritual atmosphere celebrating {name_en}, vertical 9:16, no text, no watermark",
+        f"Divine radiant cosmic mandala halo behind graceful silhouette of {deity} surrounded by golden embers and peaceful twilight sky, vertical 9:16, no text, no watermark",
+    ]
+
+
 def call_gemini_json(prompt: str) -> dict[str, Any] | None:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -107,8 +159,8 @@ def call_gemini_json(prompt: str) -> dict[str, Any] | None:
 
 def enrich_event_with_gemini(event: dict[str, Any]) -> dict[str, Any] | None:
     prompt = f"""
-You are the creative writer for "SanatanVerse", a premium Hindi+English devotional & mythological Instagram/Facebook Reels page.
-Create JSON content for an UPCOMING HINDU SPIRITUAL EVENT explainer reel (>= 32 seconds spoken Hindi narration, warm, reverent, engaging, non-preachy, factual).
+You are the creative writer and visual director for "SanatanVerse" (Instagram: {IG_HANDLE}), a premium Hindi+English devotional & mythological Reels page.
+Create JSON content for an UPCOMING HINDU SPIRITUAL EVENT explainer reel (>= 32 seconds spoken Hindi narration).
 
 Event: {event['name_en']} ({event['name_hi']})
 Date: {event['date']} (days away: {event.get('days_away', 0)})
@@ -120,18 +172,19 @@ Return strictly valid JSON with keys:
 - "subtitle_hi": crisp Devanagari subtitle (<= 12 words)
 - "three_points_hi": array of EXACTLY 3 concise auspicious deeds/facts in Devanagari Hindi (each <= 10 words)
 - "closing_cta_hi": warm devotional comment CTA in Hindi (<= 7 words)
-- "voice_script_hi": natural warm conversational Hindi narration (90-115 words, ~34-42 seconds when spoken calmly, NO markdown, NO stage directions, NO asterisks, sound like a real warm storyteller)
-- "caption": bilingual Facebook/Instagram caption (Hindi + English + CTA + blank line)
-- "hashtags": array of 10-12 relevant hashtags starting with #
-- "recommended_song": one real popular calm devotional background track name to pair softly under narration
+- "voice_script_hi": natural warm conversational Hindi narration (90-115 words, ~34-42s spoken calmly, NO markdown, NO asterisks)
+- "scene_prompts": array of EXACTLY 4 highly specific English image generation prompts matching EXACTLY what the narration says in each part (e.g. if mentioning Krishna-Arjuna Gita updesh, depict Krishna teaching Arjuna on golden chariot at Kurukshetra; if mentioning Tulsi diya, depict lighting diya by Tulsi; always end each prompt with "cinematic Hindu devotional art, vertical 9:16, no text, no watermark")
+- "caption": bilingual Facebook/Instagram caption mentioning Follow {IG_HANDLE}
+- "hashtags": array of 10-12 relevant hashtags starting with # (include #sanatanverse23)
+- "recommended_song": one real popular calm devotional background track name
 """
     return call_gemini_json(prompt)
 
 
 def enrich_devotional_with_gemini(theme: dict[str, Any]) -> dict[str, Any] | None:
     prompt = f"""
-You are the creative director for "SanatanVerse", a cinematic AI Hindu devotional & mythological Reels page (inspired by dark-obsidian & gold Shiva Tandav / cosmic Sri Yantra / devotional reels).
-Create JSON metadata for a SILENT/MUSIC-DRIVEN cinematic devotional reel (NO voiceover — viewer attaches trending devotional song on Instagram/Facebook).
+You are the creative director for "SanatanVerse" (Instagram: {IG_HANDLE}), a cinematic AI Hindu devotional & mythological Reels page.
+Create JSON metadata for a visual/music-driven cinematic devotional reel (NO voiceover — viewer attaches trending devotional song on Instagram/Facebook).
 
 Theme: {theme['title_en']} ({theme['title_hi']})
 Deity: {theme['deity']}
@@ -139,10 +192,11 @@ Mood: {theme['song_mood']}
 
 Return strictly valid JSON with keys:
 - "title": evocative short title (English)
-- "hook_hi": powerful short Devanagari title (2-4 words, e.g. हर हर महादेव)
+- "hook_hi": powerful short Devanagari title (2-4 words)
 - "sublines_hi": array of 3 poetic devotional lines in Devanagari (each <= 7 words)
-- "caption": cinematic bilingual Hindi + English caption with emotional reverence and a comment CTA
-- "hashtags": array of 10-12 relevant hashtags starting with #
+- "scene_prompts": array of EXACTLY 4 distinct epic cinematic English image generation prompts illustrating {theme['deity']} and the exact story/mood (e.g. Shiva Tandav, Hanuman flying with Sanjeevani, Krishna playing flute, Krishna teaching Arjuna — end each with "ultra detailed Hindu devotional art, vertical 9:16, no text, no watermark")
+- "caption": cinematic bilingual Hindi + English caption mentioning Follow {IG_HANDLE}
+- "hashtags": array of 10-12 relevant hashtags starting with # (include #sanatanverse23)
 - "recommended_song": exact well-known devotional song/track ideal for Instagram/Facebook Reels audio
 - "song_start_hint": 1 short tip on which part of the song to sync with the video
 """
@@ -150,8 +204,10 @@ Return strictly valid JSON with keys:
 
 
 def build_reel_spec(slot: int, today: dt.date | None = None, force_mode: str = "auto") -> dict[str, Any]:
-    now = get_ist_now()
-    target_date = today or now.date()
+    now_ist = get_ist_now()
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    expires_utc = now_utc + dt.timedelta(hours=RETENTION_HOURS)
+    target_date = today or now_ist.date()
 
     catalog = load_json(CATALOG_PATH, {"reels": []})
     existing_reels = catalog.get("reels", [])
@@ -164,15 +220,13 @@ def build_reel_spec(slot: int, today: dt.date | None = None, force_mode: str = "
 
     event = None
     if force_mode in ("auto", "event"):
-        # Only slot 1 auto-picks an upcoming event on the same day so slot 2 stays cinematic devotional
-        # (unless force_mode == "event" explicitly requests it)
         if slot == 1 or force_mode == "event":
             event = find_active_event(target_date, used_event_ids)
         if force_mode == "event" and event is None:
             upcoming = get_upcoming_events(target_date, max_days=365)
             event = upcoming[0] if upcoming else None
 
-    reel_id = f"{target_date.isoformat()}-slot{slot}-{hashlib.sha256(f'{now.timestamp()}-{slot}'.encode()).hexdigest()[:6]}"
+    reel_id = f"{target_date.isoformat()}-slot{slot}-{hashlib.sha256(f'{now_ist.timestamp()}-{slot}'.encode()).hexdigest()[:6]}"
 
     if event is not None:
         ai = enrich_event_with_gemini(event)
@@ -184,8 +238,15 @@ def build_reel_spec(slot: int, today: dt.date | None = None, force_mode: str = "
         title = (ai or {}).get("title") or f"{event['name_en']} ({event['name_hi']})"
         recommended_song = (ai or {}).get("recommended_song") or event["recommended_song"]
 
+        ai_scenes = (ai or {}).get("scene_prompts")
+        if isinstance(ai_scenes, list) and len(ai_scenes) == 4:
+            scene_prompts = [str(s) for s in ai_scenes]
+        else:
+            scene_prompts = event.get("scene_prompts") or default_event_scene_prompts(event)
+
         default_tags = [
             f"#{event['name_en'].split()[0].lower()}",
+            "#sanatanverse23",
             "#sanatanverse",
             "#hindufestival",
             "#sanatandharma",
@@ -204,7 +265,7 @@ def build_reel_spec(slot: int, today: dt.date | None = None, force_mode: str = "
             f"{subtitle_hi}\n\n"
             + "\n".join(f"{i+1}. {p}" for i, p in enumerate(three_points[:3]))
             + f"\n\n{closing_cta}\n\n"
-            f"Follow @SanatanVerse for daily Bhakti, Mythology & Sacred Wisdom 🙏"
+            f"Follow {IG_HANDLE} for daily Bhakti, Mythology & Sacred Wisdom 🙏"
         )
         caption = (ai or {}).get("caption") or default_caption
 
@@ -212,7 +273,10 @@ def build_reel_spec(slot: int, today: dt.date | None = None, force_mode: str = "
             "id": reel_id,
             "date": target_date.isoformat(),
             "slot": slot,
-            "created_at_ist": now.strftime("%Y-%m-%d %H:%M IST"),
+            "created_at_ist": now_ist.strftime("%Y-%m-%d %H:%M IST"),
+            "created_at_utc": now_utc.isoformat(),
+            "expires_at_utc": expires_utc.isoformat(),
+            "ig_handle": IG_HANDLE,
             "type": "event_explainer",
             "needs_voice": True,
             "event_id": event["id"],
@@ -237,14 +301,10 @@ def build_reel_spec(slot: int, today: dt.date | None = None, force_mode: str = "
             "full_description": f"{caption}\n\n{' '.join(hashtags)}",
             "min_duration_sec": 32,
             "ai_enhanced_text": bool(ai),
-            "ai_image_prompt": (
-                f"Serene glowing devotional spiritual temple background honoring {event['deity']} for {event['name_en']}, "
-                "warm golden diyas, floating lotus petals, cosmic sacred light rays, dark obsidian-gold atmosphere, "
-                "vertical 9:16 composition, no text, no watermark"
-            ),
+            "scene_prompts": scene_prompts,
         }
 
-    # Normal cinematic devotional visual reel (inspired by reference links #2 & #3)
+    # Normal cinematic devotional visual reel
     theme = pick_devotional_theme(target_date, slot, used_theme_ids)
     ai = enrich_devotional_with_gemini(theme)
 
@@ -256,11 +316,19 @@ def build_reel_spec(slot: int, today: dt.date | None = None, force_mode: str = "
     hashtags = (ai or {}).get("hashtags") or theme["tags"]
     hashtags = [h if str(h).startswith("#") else f"#{h}" for h in hashtags][:14]
 
+    ai_scenes = (ai or {}).get("scene_prompts")
+    if isinstance(ai_scenes, list) and len(ai_scenes) == 4:
+        scene_prompts = [str(s) for s in ai_scenes]
+    else:
+        scene_prompts = theme.get("scene_prompts") or default_event_scene_prompts(
+            {"deity": theme["deity"], "name_en": theme["title_en"]}
+        )
+
     default_caption = (
         f"{theme['caption_line_hi']}\n\n"
         f"{theme['caption_line_en']}\n\n"
         f"Comment: {theme['cta_comment']}\n"
-        f"Follow @SanatanVerse for daily devotional visuals & Sanatan stories ✨"
+        f"Follow {IG_HANDLE} for daily devotional visuals & Sanatan stories ✨"
     )
     caption = (ai or {}).get("caption") or default_caption
 
@@ -268,7 +336,10 @@ def build_reel_spec(slot: int, today: dt.date | None = None, force_mode: str = "
         "id": reel_id,
         "date": target_date.isoformat(),
         "slot": slot,
-        "created_at_ist": now.strftime("%Y-%m-%d %H:%M IST"),
+        "created_at_ist": now_ist.strftime("%Y-%m-%d %H:%M IST"),
+        "created_at_utc": now_utc.isoformat(),
+        "expires_at_utc": expires_utc.isoformat(),
+        "ig_handle": IG_HANDLE,
         "type": "devotional_visual",
         "needs_voice": False,
         "event_id": None,
@@ -293,11 +364,7 @@ def build_reel_spec(slot: int, today: dt.date | None = None, force_mode: str = "
         "full_description": f"{caption}\n\n{' '.join(hashtags)}",
         "min_duration_sec": 32,
         "ai_enhanced_text": bool(ai),
-        "ai_image_prompt": (
-            f"Cinematic mystical Hindu devotional art depicting cosmic aura of {theme['deity']}, "
-            "golden Sri Yantra mandala glowing in swirling emerald and dark crimson smoke, divine light beams, "
-            "floating golden embers, reverent spiritual luxury aesthetic, vertical 9:16, no text, no watermark"
-        ),
+        "scene_prompts": scene_prompts,
     }
 
 

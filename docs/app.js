@@ -53,16 +53,50 @@ function igBadge(ig) {
   return `<span class="chip chip-gold">IG: Attach Song &amp; Post</span>`;
 }
 
+const RETENTION_MS = 48 * 60 * 60 * 1000;
+
+function parseReelCreatedMs(reel) {
+  if (reel.created_at_utc) {
+    const t = Date.parse(reel.created_at_utc);
+    if (!Number.isNaN(t)) return t;
+  }
+  const ist = String(reel.created_at_ist || "").replace("IST", "").trim();
+  if (ist) {
+    // Parse "YYYY-MM-DD HH:MM" as IST (+05:30)
+    const iso = ist.replace(" ", "T") + ":00+05:30";
+    const t = Date.parse(iso);
+    if (!Number.isNaN(t)) return t;
+  }
+  if (reel.date) {
+    const t = Date.parse(`${reel.date}T00:00:00+05:30`);
+    if (!Number.isNaN(t)) return t;
+  }
+  return Date.now();
+}
+
+function activeReels() {
+  const now = Date.now();
+  return (state.catalog.reels || []).filter((r) => now - parseReelCreatedMs(r) < RETENTION_MS);
+}
+
+function expiryLabel(reel) {
+  const expMs = reel.expires_at_utc
+    ? Date.parse(reel.expires_at_utc)
+    : parseReelCreatedMs(reel) + RETENTION_MS;
+  const rem = Math.max(0, expMs - Date.now());
+  const hrs = Math.floor(rem / 3600000);
+  const mins = Math.floor((rem % 3600000) / 60000);
+  return `⏳ ${hrs}h ${mins}m left`;
+}
+
 function renderStats() {
-  const reels = state.catalog.reels || [];
-  const stats = state.catalog.stats || {};
-  document.getElementById("statTotal").textContent = stats.total_generated ?? reels.length;
+  const reels = activeReels();
+  document.getElementById("statTotal").textContent = reels.length;
   document.getElementById("statEvents").textContent =
-    stats.event_reels ?? reels.filter((r) => r.type === "event_explainer").length;
+    reels.filter((r) => r.type === "event_explainer").length;
   document.getElementById("statDevotional").textContent =
-    stats.devotional_reels ?? reels.filter((r) => r.type === "devotional_visual").length;
+    reels.filter((r) => r.type === "devotional_visual").length;
   document.getElementById("statDrafts").textContent =
-    stats.fb_drafts_uploaded ??
     reels.filter((r) => r.publish?.facebook?.status === "draft_uploaded").length;
   if (state.catalog.last_updated_ist) {
     document.getElementById("lastUpdated").textContent = `Updated ${state.catalog.last_updated_ist}`;
@@ -98,7 +132,7 @@ function renderEvents() {
 
 function filteredReels() {
   const q = state.query.trim().toLowerCase();
-  return (state.catalog.reels || []).filter((r) => {
+  return activeReels().filter((r) => {
     if (state.filter === "event_explainer" && r.type !== "event_explainer") return false;
     if (state.filter === "devotional_visual" && r.type !== "devotional_visual") return false;
     if (state.filter === "draft_uploaded" && r.publish?.facebook?.status !== "draft_uploaded") return false;
@@ -138,7 +172,7 @@ function renderReels() {
             ${mediaHtml}
             <div class="media-badges">
               <span class="chip ${isEvent ? "chip-emerald" : "chip-gold"}">${typeLabel}</span>
-              <span class="chip chip-subtle">${escapeHtml(r.duration_sec || 32)}s</span>
+              <span class="chip chip-subtle">${escapeHtml(r.duration_sec || 32)}s • ${escapeHtml(expiryLabel(r))}</span>
             </div>
           </div>
           <div class="reel-body">
@@ -162,7 +196,7 @@ function renderReels() {
 
             <div class="ig-kit">
               <div class="ig-kit-head">
-                <span>📸 Instagram Ready Kit</span>
+                <span>📸 @sanatanverse23 Kit</span>
                 <span class="muted" style="font-size:0.7rem;text-transform:none;">Tap to copy &amp; upload</span>
               </div>
               <div class="ig-kit-btns">
