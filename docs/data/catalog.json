@@ -1,9 +1,9 @@
 {
-  "last_updated_ist": "2026-12-19 21:46 IST",
+  "last_updated_ist": "2026-12-19 23:13 IST",
   "stats": {
-    "total_generated": 2,
+    "total_generated": 3,
     "event_reels": 1,
-    "devotional_reels": 1,
+    "devotional_reels": 2,
     "fb_drafts_uploaded": 0
   },
   "upcoming_events": [
@@ -135,6 +135,72 @@
     }
   ],
   "reels": [
+    {
+      "id": "2026-12-19-slot1-923226",
+      "date": "2026-12-19",
+      "slot": 1,
+      "created_at_ist": "2026-12-19 23:13 IST",
+      "type": "devotional_visual",
+      "needs_voice": false,
+      "event_id": null,
+      "event_date": null,
+      "event_name": null,
+      "theme_id": "ganga-aarti-peace",
+      "deity": "Universal Sanatan",
+      "palette": "warm_temple",
+      "emblem": "diya",
+      "title": "Sacred Diya & Temple Calm",
+      "headline_hi": "शुभ संध्या",
+      "subtitle_hi": "संध्या दीप और आध्यात्मिक शांति",
+      "points_hi": [
+        "ॐ असतो मा सद्गमय",
+        "तमसो मा ज्योतिर्गमय",
+        "शांत मन, उज्ज्वल जीवन"
+      ],
+      "closing_cta_hi": "कमेंट करें — Har Har Gange 🙏✨",
+      "voice_script_hi": "",
+      "recommended_song": "Ganga Aarti (Flute + Temple Bells)",
+      "song_mood": "Warm evening temple bells, peaceful & nostalgic",
+      "song_start_hint": "Ideal for evening slot (6:30–8:30 PM IST)",
+      "caption": "एक छोटा-सा दीपक भी गहरे से गहरे अंधकार को मिटाने की क्षमता रखता है।\n\nLight one diya of gratitude within — watch the shadows of the mind gently fade.\n\nComment: Har Har Gange 🙏✨\nFollow @SanatanVerse for daily devotional visuals & Sanatan stories ✨",
+      "hashtags": [
+        "#gangaaarti",
+        "#kashi",
+        "#varanasi",
+        "#templevibes",
+        "#eveningprayer",
+        "#peace",
+        "#sanatandharma",
+        "#sanatanverse",
+        "#diya",
+        "#hinduculture"
+      ],
+      "tags_text": "#gangaaarti #kashi #varanasi #templevibes #eveningprayer #peace #sanatandharma #sanatanverse #diya #hinduculture",
+      "full_description": "एक छोटा-सा दीपक भी गहरे से गहरे अंधकार को मिटाने की क्षमता रखता है।\n\nLight one diya of gratitude within — watch the shadows of the mind gently fade.\n\nComment: Har Har Gange 🙏✨\nFollow @SanatanVerse for daily devotional visuals & Sanatan stories ✨\n\n#gangaaarti #kashi #varanasi #templevibes #eveningprayer #peace #sanatandharma #sanatanverse #diya #hinduculture",
+      "min_duration_sec": 32,
+      "ai_enhanced_text": false,
+      "ai_image_prompt": "Cinematic mystical Hindu devotional art depicting cosmic aura of Universal Sanatan, golden Sri Yantra mandala glowing in swirling emerald and dark crimson smoke, divine light beams, floating golden embers, reverent spiritual luxury aesthetic, vertical 9:16, no text, no watermark",
+      "duration_sec": 32.0,
+      "video_size_mb": 4.72,
+      "voice_engine": "ambient_tanpura_pad (add recommended trending song)",
+      "thumbnail": "previews/2026-12-19-slot1-923226.jpg",
+      "video_preview": "previews/2026-12-19-slot1-923226.mp4",
+      "artifact_filename": "2026-12-19-slot1-923226.mp4",
+      "publish": {
+        "facebook": {
+          "platform": "facebook",
+          "status": "error",
+          "message": "(#100) The global id 61597709463550 is not allowed for this call",
+          "video_id": null
+        },
+        "instagram": {
+          "platform": "instagram",
+          "status": "staged_for_audio",
+          "message": "Ready in Dashboard! Open video, copy caption/tags, and attach recommended song in Instagram/Meta Business Suite.",
+          "recommended_song": "Ganga Aarti (Flute + Temple Bells)"
+        }
+      }
+    },
     {
       "id": "2026-12-19-slot2-2c8b74",
       "date": "2026-12-19",
