@@ -50,10 +50,10 @@ def run_single_slot(slot: int, force_mode: str = "auto", skip_upload: bool = Fal
     thumb_dest = PREVIEWS_DIR / f"{spec['id']}.jpg"
     shutil.copy2(thumb_src, thumb_dest)
 
-    # Optionally publish lightweight web MP4 preview if <= 10 MB (capped to last 6 previews)
+    # Publish web MP4 preview if <= 18 MB (capped to last 6 previews, auto-deleted after 48h)
     video_preview_rel = ""
     size_mb = output_mp4.stat().st_size / (1024 * 1024)
-    if size_mb <= 10.0:
+    if size_mb <= 18.0:
         preview_mp4 = PREVIEWS_DIR / f"{spec['id']}.mp4"
         shutil.copy2(output_mp4, preview_mp4)
         video_preview_rel = f"previews/{spec['id']}.mp4"

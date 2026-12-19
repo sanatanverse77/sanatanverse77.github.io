@@ -98,7 +98,7 @@ def render_reel_mp4(
         "-filter_complex", ";".join(filter_parts),
         "-map", "[vout]",
         "-map", f"{audio_idx}:a",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart",
         "-t", f"{target_dur:.2f}",
