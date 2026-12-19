@@ -1,10 +1,10 @@
 {
-  "last_updated_ist": "2026-12-19 23:13 IST",
+  "last_updated_ist": "2026-12-19 23:21 IST",
   "stats": {
     "total_generated": 3,
     "event_reels": 1,
     "devotional_reels": 2,
-    "fb_drafts_uploaded": 0
+    "fb_drafts_uploaded": 1
   },
   "upcoming_events": [
     {
@@ -189,9 +189,9 @@
       "publish": {
         "facebook": {
           "platform": "facebook",
-          "status": "error",
-          "message": "(#100) The global id 61597709463550 is not allowed for this call",
-          "video_id": null
+          "status": "draft_uploaded",
+          "message": "Uploaded to Facebook Page Drafts (Meta Business Suite -> Content -> Drafts).",
+          "video_id": "1191018979938549"
         },
         "instagram": {
           "platform": "instagram",
