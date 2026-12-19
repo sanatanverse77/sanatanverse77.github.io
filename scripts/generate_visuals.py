@@ -54,13 +54,13 @@ def _fetch_cloudflare_flux(prompt: str, out_path: Path, seed: int = 42) -> str |
         return None
     headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
 
-    # Primary: FLUX.1-schnell (fast, ultra-sharp vertical 9:16)
+    # Primary: FLUX.1-schnell (Cloudflare accepts strictly prompt + steps)
     flux_url = f"https://api.cloudflare.com/client/v4/accounts/{acc_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
     try:
         resp = requests.post(
             flux_url,
             headers=headers,
-            json={"prompt": prompt, "steps": 4, "width": 768, "height": 1344, "seed": seed},
+            json={"prompt": prompt, "steps": 4},
             timeout=55,
         )
         if resp.status_code == 200:
@@ -82,23 +82,25 @@ def _fetch_cloudflare_flux(prompt: str, out_path: Path, seed: int = 42) -> str |
     except Exception as exc:
         print(f"[visuals] Cloudflare FLUX exception: {exc}")
 
-    # Secondary fallback on same free Cloudflare account: SDXL
-    sdxl_url = f"https://api.cloudflare.com/client/v4/accounts/{acc_id}/ai/run/@cf/stabilityai/stable-diffusion-xl-base-1.0"
+    # Secondary fallback: FLUX.1-schnell with prompt only (in case steps is rejected)
     try:
         resp = requests.post(
-            sdxl_url,
+            flux_url,
             headers=headers,
-            json={"prompt": prompt, "width": 768, "height": 1344},
-            timeout=60,
+            json={"prompt": prompt},
+            timeout=55,
         )
-        if resp.status_code == 200 and resp.headers.get("Content-Type", "").startswith("image/") and len(resp.content) > 20000:
-            out_path.write_bytes(resp.content)
-            mime = resp.headers.get("Content-Type", "image/png").split(";")[0]
-            print(f"[visuals] CF SDXL image OK ({len(resp.content)//1024} KB)")
-            return _to_data_uri(resp.content, mime)
-        print(f"[visuals] CF SDXL HTTP {resp.status_code}: {resp.text[:200]}")
+        if resp.status_code == 200:
+            data = resp.json()
+            img_b64 = data.get("result", {}).get("image")
+            if img_b64:
+                raw = base64.b64decode(img_b64)
+                out_path.write_bytes(raw)
+                print(f"[visuals] CF FLUX (default steps) OK ({len(raw)//1024} KB)")
+                return f"data:image/jpeg;base64,{img_b64}"
+        print(f"[visuals] CF FLUX prompt-only HTTP {resp.status_code}: {resp.text[:200]}")
     except Exception as exc:
-        print(f"[visuals] Cloudflare SDXL exception: {exc}")
+        print(f"[visuals] Cloudflare FLUX prompt-only exception: {exc}")
     return None
 
 
