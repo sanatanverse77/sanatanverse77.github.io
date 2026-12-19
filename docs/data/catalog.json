@@ -1,10 +1,10 @@
 {
-  "last_updated_ist": "2026-12-19 23:29 IST",
+  "last_updated_ist": "2026-12-19 23:46 IST",
   "stats": {
     "total_generated": 3,
     "event_reels": 1,
     "devotional_reels": 2,
-    "fb_drafts_uploaded": 2
+    "fb_drafts_uploaded": 3
   },
   "upcoming_events": [
     {
@@ -321,9 +321,9 @@
       "publish": {
         "facebook": {
           "platform": "facebook",
-          "status": "skipped",
-          "message": "Upload skipped by flag.",
-          "video_id": null
+          "status": "draft_uploaded",
+          "message": "Uploaded to Facebook Page Drafts (Meta Business Suite -> Content -> Drafts).",
+          "video_id": "2369498330289271"
         },
         "instagram": {
           "platform": "instagram",
