@@ -1,9 +1,9 @@
 {
-  "last_updated_ist": "2026-12-20 00:33 IST",
+  "last_updated_ist": "2026-12-20 00:38 IST",
   "stats": {
-    "total_generated": 7,
+    "total_generated": 8,
     "event_reels": 5,
-    "devotional_reels": 2,
+    "devotional_reels": 3,
     "fb_drafts_uploaded": 3
   },
   "upcoming_events": [
@@ -135,6 +135,80 @@
     }
   ],
   "reels": [
+    {
+      "id": "2026-12-20-slot1-bd11b3",
+      "date": "2026-12-20",
+      "slot": 1,
+      "created_at_ist": "2026-12-20 00:38 IST",
+      "created_at_utc": "2026-12-19T19:08:22.109580+00:00",
+      "expires_at_utc": "2026-12-21T19:08:22.109580+00:00",
+      "ig_handle": "@sanatanverse23",
+      "type": "devotional_visual",
+      "needs_voice": false,
+      "event_id": null,
+      "event_date": null,
+      "event_name": null,
+      "theme_id": "sri-yantra-golden-aura",
+      "deity": "Adi Shakti / Universal",
+      "palette": "warm_temple",
+      "emblem": "yantra",
+      "title": "Sacred Sri Yantra — Cosmic Harmony",
+      "headline_hi": "ॐ श्रीं ह्रीं",
+      "subtitle_hi": "पावन श्री यंत्र — दिव्य ऊर्जा",
+      "points_hi": [
+        "सकारात्मक ऊर्जा का केंद्र",
+        "ध्यान • संतुलन • समृद्धि",
+        "दिव्य प्रकाश आपके भीतर है"
+      ],
+      "closing_cta_hi": "कमेंट करें — Om Shanti ✨🙏",
+      "voice_script_hi": "",
+      "recommended_song": "Om Chanting 432Hz + Temple Bell Ambient",
+      "song_mood": "Meditative, hypnotic golden temple vibration",
+      "song_start_hint": "Keep volume gentle & smooth for high replay rate",
+      "caption": "सही संतुलन और शांत मन से ही भीतर की दिव्य शक्ति जागृत होती है।\n\nSacred geometry is the silent language of the universe — aligning mind, energy, and grace.\n\nComment: Om Shanti ✨🙏\nFollow @sanatanverse23 for daily devotional visuals & Sanatan stories ✨",
+      "hashtags": [
+        "#sriyantra",
+        "#sacredgeometry",
+        "#sanatan",
+        "#meditation",
+        "#positiveenergy",
+        "#mahalakshmi",
+        "#shakti",
+        "#sanatanverse23",
+        "#spiritualreels",
+        "#vedicwisdom"
+      ],
+      "tags_text": "#sriyantra #sacredgeometry #sanatan #meditation #positiveenergy #mahalakshmi #shakti #sanatanverse23 #spiritualreels #vedicwisdom",
+      "full_description": "सही संतुलन और शांत मन से ही भीतर की दिव्य शक्ति जागृत होती है।\n\nSacred geometry is the silent language of the universe — aligning mind, energy, and grace.\n\nComment: Om Shanti ✨🙏\nFollow @sanatanverse23 for daily devotional visuals & Sanatan stories ✨\n\n#sriyantra #sacredgeometry #sanatan #meditation #positiveenergy #mahalakshmi #shakti #sanatanverse23 #spiritualreels #vedicwisdom",
+      "min_duration_sec": 32,
+      "ai_enhanced_text": false,
+      "scene_prompts": [
+        "Radiant 3D glowing golden Sri Yantra sacred geometric mandala hovering above blooming golden lotus flower in dark obsidian cosmic space with floating stardust, ultra detailed luxury spiritual art, vertical 9:16, no text, no watermark",
+        "Serene Maa Mahalakshmi seated on glowing pink lotus surrounded by golden rays inside a grand ancient Indian marble temple with warm floating diyas, reverent devotional art, vertical 9:16, no text, no watermark",
+        "Close-up of glowing brass temple diya lamp illuminating intricate carved golden temple pillars and incense smoke spirals at dawn, warm peaceful spiritual atmosphere, vertical 9:16, no text, no watermark",
+        "Golden sacred Om symbol glowing brightly inside cosmic mandala halo radiating warm light beams into starry night sky, mystical devotional art, vertical 9:16, no text, no watermark"
+      ],
+      "duration_sec": 32.0,
+      "video_size_mb": 7.9,
+      "voice_engine": "ambient_tanpura_pad (add recommended trending song)",
+      "thumbnail": "previews/2026-12-20-slot1-bd11b3.jpg",
+      "video_preview": "previews/2026-12-20-slot1-bd11b3.mp4",
+      "artifact_filename": "2026-12-20-slot1-bd11b3.mp4",
+      "publish": {
+        "facebook": {
+          "platform": "facebook",
+          "status": "skipped",
+          "message": "Upload skipped by flag.",
+          "video_id": null
+        },
+        "instagram": {
+          "platform": "instagram",
+          "status": "staged_for_audio",
+          "message": "Ready for manual audio attach.",
+          "recommended_song": "Om Chanting 432Hz + Temple Bell Ambient"
+        }
+      }
+    },
     {
       "id": "2026-12-20-slot1-3324a1",
       "date": "2026-12-20",
@@ -620,7 +694,7 @@
       "video_size_mb": 7.0,
       "voice_engine": "edge_tts_studio_enhanced (hi-IN-MadhurNeural)",
       "thumbnail": "previews/2026-12-19-slot1-8772b5.jpg",
-      "video_preview": "previews/2026-12-19-slot1-8772b5.mp4",
+      "video_preview": "",
       "artifact_filename": "2026-12-19-slot1-8772b5.mp4",
       "publish": {
         "facebook": {
