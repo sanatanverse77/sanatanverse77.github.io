@@ -1,0 +1,138 @@
+name: SanatanVerse Daily Reels Pipeline
+
+on:
+  schedule:
+    # Runs daily at 03:30 UTC (09:00 AM IST) — generates 2 reels (>=32s each)
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      slots:
+        description: "Number of reels to generate"
+        required: false
+        default: "2"
+        type: choice
+        options:
+          - "1"
+          - "2"
+      mode:
+        description: "Content mode"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - "auto"
+          - "event"
+          - "devotional"
+      skip_upload:
+        description: "Skip Meta draft upload (preview only)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  generate-and-stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg and Devanagari fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+
+      - name: Install Playwright Chromium
+        run: |
+          python -m playwright install chromium
+          python -m playwright install-deps chromium
+
+      - name: Generate 2x (>=32s) SanatanVerse Reels & upload Meta Drafts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.0-flash' }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          HINDI_TTS_VOICE: ${{ vars.HINDI_TTS_VOICE || 'hi-IN-MadhurNeural' }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_AUTO_PUBLISH: ${{ vars.IG_AUTO_PUBLISH || 'false' }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          ENABLE_FREE_AI_IMAGES: ${{ vars.ENABLE_FREE_AI_IMAGES || 'true' }}
+        run: |
+          SLOTS="${{ github.event.inputs.slots || '2' }}"
+          MODE="${{ github.event.inputs.mode || 'auto' }}"
+          SKIP_FLAG=""
+          if [ "${{ github.event.inputs.skip_upload }}" = "true" ]; then
+            SKIP_FLAG="--skip-upload"
+          fi
+          python scripts/run_pipeline.py --slots "$SLOTS" --mode "$MODE" $SKIP_FLAG
+
+      - name: Upload full-quality Reels as workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanatanverse-reels-${{ github.run_number }}
+          path: assets/generated/*.mp4
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Commit updated dashboard catalog & previews
+        run: |
+          git config user.name "SanatanVerse Bot"
+          git config user.email "bot@sanatanverse.local"
+          git add docs/data/catalog.json docs/previews/
+          if git diff --cached --quiet; then
+            echo "No dashboard changes to commit."
+          else
+            git commit -m "chore(reels): publish run #${{ github.run_number }} catalog & previews"
+            git pull --rebase origin main || true
+            git push origin main
+          fi
+
+  deploy-dashboard:
+    needs: generate-and-stage
+    if: always()
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest dashboard
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload dashboard artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Deploy updated dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4

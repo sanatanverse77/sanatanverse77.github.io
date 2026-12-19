@@ -1,0 +1,194 @@
+[
+  {
+    "id": "shiva-tandav-sri-yantra",
+    "title_en": "Shiva Tandav & Cosmic Sri Yantra",
+    "title_hi": "शिव तांडव और दिव्य श्री यंत्र",
+    "deity": "Lord Shiva",
+    "palette": "shiva_emerald",
+    "emblem": "shiva",
+    "hook_hi": "हर हर महादेव",
+    "caption_line_hi": "जब सृष्टि लय में लीन होती है, तब महादेव का तांडव नई ऊर्जा का संचार करता है।",
+    "caption_line_en": "Where stillness meets cosmic power — the sacred dance of Shiva within the radiant Sri Yantra.",
+    "sublines_hi": [
+      "ॐ नमः शिवाय",
+      "सृष्टि • स्थिति • संहार",
+      "शिव और शक्ति का अनंत संगम"
+    ],
+    "recommended_song": "The Beats of Shiva 2 — Janny Dholi",
+    "song_mood": "Powerful percussion, mystic Shiva Tandav energy",
+    "song_start_hint": "Use the main damru drop from 0:08–0:40",
+    "cta_comment": "Har Har Mahadev 🔱",
+    "tags": [
+      "#harharmahadev", "#shivtandav", "#mahadev", "#mahakal", "#shiva",
+      "#sriyantra", "#sanatanverse", "#bhakti", "#shivshakti", "#reelsindia"
+    ]
+  },
+  {
+    "id": "gangadhara-shankara-night",
+    "title_en": "Gangadhara Shankara — The Cosmic Night",
+    "title_hi": "गंगाधर शंकर — दिव्य रात्रि",
+    "deity": "Lord Shiva (Nataraj)",
+    "palette": "crimson_cosmic",
+    "emblem": "trishul",
+    "hook_hi": "गंगाधर शंकर",
+    "caption_line_hi": "जटाओं में बहती पावन गंगा और डमरू की हर थाप में बसी अनंत शक्ति।",
+    "caption_line_en": "The sacred Ganga flows through Shiva’s locks as every beat of the damru awakens devotion.",
+    "sublines_hi": [
+      "जय भोलेनाथ",
+      "गंगा की धारा, त्रिशूल की ज्योति",
+      "अंधकार से प्रकाश की यात्रा"
+    ],
+    "recommended_song": "Gangadhara Shankara — Thaman S (Chorus)",
+    "song_mood": "Epic, cinematic, high-drama devotional anthem",
+    "song_start_hint": "Sync the Trishul reveal with the chorus swell",
+    "cta_comment": "Om Namah Shivaya 🔱",
+    "tags": [
+      "#gangadhar", "#shivshankar", "#nataraj", "#shivtandav", "#damru",
+      "#mahadevstatus", "#bholenath", "#sanatandharma", "#sanatanverse", "#devotional"
+    ]
+  },
+  {
+    "id": "krishna-bansuri-moonlight",
+    "title_en": "Shri Krishna & The Eternal Flute",
+    "title_hi": "मुरली मनोहर — अनंत शांति",
+    "deity": "Lord Shri Krishna",
+    "palette": "royal_indigo",
+    "emblem": "krishna",
+    "hook_hi": "राधे कृष्ण",
+    "caption_line_hi": "जिस मन में कृष्ण की बाँसुरी गूँजती है, वहाँ कोई चिंता टिक नहीं सकती।",
+    "caption_line_en": "In the silence of devotion, the divine flute reminds the soul of eternal peace.",
+    "sublines_hi": [
+      "हरे कृष्ण हरे राम",
+      "प्रेम ही सर्वोच्च धर्म है",
+      "मन की शांति — श्री कृष्ण की शरण"
+    ],
+    "recommended_song": "Achyutam Keshavam (Flute Slowed + Reverb)",
+    "song_mood": "Calm, soothing night flute & soft pads",
+    "song_start_hint": "Loop the soft bansuri intro for peaceful retention",
+    "cta_comment": "Radhe Radhe 🙏✨",
+    "tags": [
+      "#radhekrishna", "#krishnalove", "#bansuri", "#vrindavan", "#shrikrishna",
+      "#harekrishna", "#peacefulbhakti", "#sanatanverse", "#krishnastatus", "#spiritual"
+    ]
+  },
+  {
+    "id": "sri-yantra-golden-aura",
+    "title_en": "Sacred Sri Yantra — Cosmic Harmony",
+    "title_hi": "पावन श्री यंत्र — दिव्य ऊर्जा",
+    "deity": "Adi Shakti / Universal",
+    "palette": "warm_temple",
+    "emblem": "yantra",
+    "hook_hi": "ॐ श्रीं ह्रीं",
+    "caption_line_hi": "सही संतुलन और शांत मन से ही भीतर की दिव्य शक्ति जागृत होती है।",
+    "caption_line_en": "Sacred geometry is the silent language of the universe — aligning mind, energy, and grace.",
+    "sublines_hi": [
+      "सकारात्मक ऊर्जा का केंद्र",
+      "ध्यान • संतुलन • समृद्धि",
+      "दिव्य प्रकाश आपके भीतर है"
+    ],
+    "recommended_song": "Om Chanting 432Hz + Temple Bell Ambient",
+    "song_mood": "Meditative, hypnotic golden temple vibration",
+    "song_start_hint": "Keep volume gentle & smooth for high replay rate",
+    "cta_comment": "Om Shanti ✨🙏",
+    "tags": [
+      "#sriyantra", "#sacredgeometry", "#sanatan", "#meditation", "#positiveenergy",
+      "#mahalakshmi", "#shakti", "#sanatanverse", "#spiritualreels", "#vedicwisdom"
+    ]
+  },
+  {
+    "id": "vishnu-anant-cosmos",
+    "title_en": "Lord Vishnu — Guardian of Dharma",
+    "title_hi": "श्री हरि नारायण — अनंत ब्रह्मांड",
+    "deity": "Lord Vishnu",
+    "palette": "royal_indigo",
+    "emblem": "vishnu",
+    "hook_hi": "ॐ नमो नारायणाय",
+    "caption_line_hi": "जब-जब अधर्म बढ़ता है, तब-तब श्री हरि धर्म की रक्षा के लिए अवतरित होते हैं।",
+    "caption_line_en": "Calm amidst the cosmic ocean, Lord Vishnu sustains every breath of the universe.",
+    "sublines_hi": [
+      "जय श्री हरि विष्णु",
+      "सृष्टि के पालनहार",
+      "धैर्य, धर्म और विश्वास"
+    ],
+    "recommended_song": "Shree Hari Stotram (Cinematic Instrumental)",
+    "song_mood": "Grand, majestic, deeply reverent cosmic score",
+    "song_start_hint": "Pair the opening conch resonance with frame 1",
+    "cta_comment": "Jai Shri Hari 🙏",
+    "tags": [
+      "#lordvishnu", "#narayan", "#shrihari", "#sanatandharma", "#vishnu",
+      "#mythology", "#bhakti", "#sanatanverse", "#spirituality", "#indianheritage"
+    ]
+  },
+  {
+    "id": "maa-durga-shakti-flame",
+    "title_en": "Maa Shakti — Flame Within",
+    "title_hi": "आदिशक्ति — अजेय ऊर्जा",
+    "deity": "Maa Durga / Kali",
+    "palette": "crimson_cosmic",
+    "emblem": "shakti",
+    "hook_hi": "जय माता दी",
+    "caption_line_hi": "जिसके साथ माँ शक्ति का आशीर्वाद है, उसके आगे हर अंधकार छोटा पड़ जाता है।",
+    "caption_line_en": "Fierce compassion and timeless grace — the eternal flame of Adi Shakti.",
+    "sublines_hi": [
+      "या देवी सर्वभूतेषु",
+      "शक्ति • साहस • करुणा",
+      "हर बाधा पर विजय"
+    ],
+    "recommended_song": "Aigiri Nandini (Epic Cinematic Remix)",
+    "song_mood": "Powerful rhythmic Sanskrit stotram",
+    "song_start_hint": "Start right before the high-energy beat drop",
+    "cta_comment": "Jai Mata Di 🔥🙏",
+    "tags": [
+      "#jaimatadi", "#maadurga", "#shakti", "#aigirinandini", "#adishakti",
+      "#navratri", "#hindumythology", "#sanatanverse", "#devotionalreels", "#bhakti"
+    ]
+  },
+  {
+    "id": "hanuman-strength-devotion",
+    "title_en": "Sankat Mochan — Unshakable Devotion",
+    "title_hi": "संकट मोचन — अटूट भक्ति",
+    "deity": "Lord Hanuman",
+    "palette": "solar_gold",
+    "emblem": "om",
+    "hook_hi": "जय बजरंगबली",
+    "caption_line_hi": "जहाँ सच्ची भक्ति और निःस्वार्थ सेवा है, वहाँ भय का कोई स्थान नहीं।",
+    "caption_line_en": "Unshakable faith turns the heaviest mountain into a feather.",
+    "sublines_hi": [
+      "जय श्री राम • जय हनुमान",
+      "बल, बुद्धि और विद्या के दाता",
+      "असंभव को संभव करने वाली शक्ति"
+    ],
+    "recommended_song": "Hanuman Chalisa (Slowed Cinematic / Lo-fi Beat)",
+    "song_mood": "Heroic, warm, inspiring devotional rhythm",
+    "song_start_hint": "Use the 'Sankat kate mite sab peera' line",
+    "cta_comment": "Jai Shri Ram 🚩🙏",
+    "tags": [
+      "#jaihanuman", "#bajrangbali", "#hanumanchalisa", "#jaishriram", "#sankatmochan",
+      "#ramayan", "#bhakti", "#sanatanverse", "#hanumanji", "#motivation"
+    ]
+  },
+  {
+    "id": "ganga-aarti-peace",
+    "title_en": "Sacred Diya & Temple Calm",
+    "title_hi": "संध्या दीप और आध्यात्मिक शांति",
+    "deity": "Universal Sanatan",
+    "palette": "warm_temple",
+    "emblem": "diya",
+    "hook_hi": "शुभ संध्या",
+    "caption_line_hi": "एक छोटा-सा दीपक भी गहरे से गहरे अंधकार को मिटाने की क्षमता रखता है।",
+    "caption_line_en": "Light one diya of gratitude within — watch the shadows of the mind gently fade.",
+    "sublines_hi": [
+      "ॐ असतो मा सद्गमय",
+      "तमसो मा ज्योतिर्गमय",
+      "शांत मन, उज्ज्वल जीवन"
+    ],
+    "recommended_song": "Ganga Aarti (Flute + Temple Bells)",
+    "song_mood": "Warm evening temple bells, peaceful & nostalgic",
+    "song_start_hint": "Ideal for evening slot (6:30–8:30 PM IST)",
+    "cta_comment": "Har Har Gange 🙏✨",
+    "tags": [
+      "#gangaaarti", "#kashi", "#varanasi", "#templevibes", "#eveningprayer",
+      "#peace", "#sanatandharma", "#sanatanverse", "#diya", "#hinduculture"
+    ]
+  }
+]

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SanatanVerse Studio — Automated Bhakti &amp; Mythology Reels</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-ambient"></div>
+
+  <header class="hero">
+    <img src="assets/banner.jpg" alt="SanatanVerse Banner" class="hero-banner" />
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div class="brand-row">
+        <img src="assets/logo.jpg" alt="SanatanVerse Logo" class="brand-logo" />
+        <div class="brand-text">
+          <div class="eyebrow">✦ Automated Reels Command Center ✦</div>
+          <h1>SanatanVerse Studio</h1>
+          <p class="tagline">Daily 2× (≥30s) Bhakti, Upcoming Festivals &amp; Mythology Reels — GitHub Actions Powered</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="https://business.facebook.com/latest/posts/drafts" target="_blank" rel="noopener" class="btn btn-gold">
+          Open Meta Drafts
+        </a>
+        <a href="https://github.com/sanatanverse77/sanatanverse77.github.io/actions" target="_blank" rel="noopener" class="btn btn-outline">
+          Run Workflow
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" id="statsGrid">
+      <article class="stat-card">
+        <span class="stat-label">Total Generated</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+        <span class="stat-sub">≥30s vertical 9:16 Reels</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Upcoming Events</span>
+        <strong class="stat-value" id="statEvents">0</strong>
+        <span class="stat-sub">Enhanced Hindi voiceover</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Devotional Visuals</span>
+        <strong class="stat-value" id="statDevotional">0</strong>
+        <span class="stat-sub">With trending song picks</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">FB Drafts Uploaded</span>
+        <strong class="stat-value" id="statDrafts">0</strong>
+        <span class="stat-sub" id="lastUpdated">Ready to run first batch</span>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Upcoming Spiritual Events Calendar</h2>
+          <p class="muted">When an event falls within its lead window, Slot 1 automatically creates an informative Hindi-voiced explainer Reel.</p>
+        </div>
+        <span class="chip chip-gold" id="eventCountChip">Calendar Active</span>
+      </div>
+      <div class="events-strip" id="eventsStrip"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head wrap">
+        <div>
+          <h2>Generated Reels &amp; Draft Queue</h2>
+          <p class="muted">Preview videos, check the exact background song suggestion, and copy Title, Caption &amp; Tags in one click.</p>
+        </div>
+        <div class="controls">
+          <input type="search" id="searchInput" class="search-input" placeholder="Search title, deity, song, tag..." />
+        </div>
+      </div>
+
+      <div class="tabs" id="filterTabs">
+        <button class="tab active" data-filter="all">All Reels</button>
+        <button class="tab" data-filter="event_explainer">Event Explainers</button>
+        <button class="tab" data-filter="devotional_visual">Devotional Visuals</button>
+        <button class="tab" data-filter="draft_uploaded">FB Drafts</button>
+      </div>
+
+      <div class="reels-grid" id="reelsGrid"></div>
+    </section>
+
+    <section class="panel setup-panel">
+      <details>
+        <summary>
+          <span>⚙️ Meta Business Suite Drafts &amp; GitHub Secrets Setup Guide</span>
+          <span class="chip chip-subtle">Tap to expand</span>
+        </summary>
+        <div class="setup-body">
+          <div class="setup-col">
+            <h3>1. GitHub Repository Secrets</h3>
+            <p class="muted">Go to <strong>Settings → Secrets and variables → Actions</strong> in <code>sanatanverse77/sanatanverse77.github.io</code>:</p>
+            <ul>
+              <li><code>FB_PAGE_ID</code> — Your Facebook Page numeric ID</li>
+              <li><code>FB_PAGE_ACCESS_TOKEN</code> — Long-lived Page Access Token with <code>pages_manage_posts</code> &amp; <code>pages_read_engagement</code></li>
+              <li><code>GEMINI_API_KEY</code> <em>(optional, free tier)</em> — Generates fresh unique Hindi/English scripts daily</li>
+              <li><code>ELEVENLABS_API_KEY</code> <em>(optional)</em> — Upgrades Hindi voice from enhanced <code>edge-tts</code> to ElevenLabs Multilingual v2</li>
+            </ul>
+          </div>
+          <div class="setup-col">
+            <h3>2. How Draft Sync Works (FB vs IG)</h3>
+            <ul>
+              <li><strong>Facebook Page Drafts:</strong> Uploaded automatically as <code>published=false</code> so every Reel lands in <em>Meta Business Suite → Content → Drafts</em> with Title, Caption &amp; Hashtags.</li>
+              <li><strong>Instagram Reels:</strong> Meta's public Graph API does not offer a native UI Drafts endpoint (and blocks attaching trending copyrighted songs via API). Every Reel is staged right here with 1-click Copy buttons + the exact recommended song name!</li>
+              <li><strong>Daily Schedule:</strong> Runs automatically every day at <strong>09:00 AM IST</strong> (03:30 UTC), generating <strong>2 Reels (≥32s each)</strong> on free <code>ubuntu-latest</code> runners.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 SanatanVerse Studio • Built for Facebook &amp; Instagram</span>
+    <span class="muted">Daily Bhakti • Mythology • Sacred Wisdom</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

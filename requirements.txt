@@ -1,0 +1,5 @@
+edge-tts>=7.0.0
+requests>=2.32.0
+Pillow>=10.4.0
+playwright>=1.48.0
+pytz>=2024.1
