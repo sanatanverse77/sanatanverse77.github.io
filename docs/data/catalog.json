@@ -1,8 +1,8 @@
 {
-  "last_updated_ist": "2026-12-20 00:09 IST",
+  "last_updated_ist": "2026-12-20 00:26 IST",
   "stats": {
-    "total_generated": 4,
-    "event_reels": 2,
+    "total_generated": 5,
+    "event_reels": 3,
     "devotional_reels": 2,
     "fb_drafts_uploaded": 3
   },
@@ -135,6 +135,81 @@
     }
   ],
   "reels": [
+    {
+      "id": "2026-12-20-slot1-608cf9",
+      "date": "2026-12-20",
+      "slot": 1,
+      "created_at_ist": "2026-12-20 00:26 IST",
+      "created_at_utc": "2026-12-19T18:56:25.722533+00:00",
+      "expires_at_utc": "2026-12-21T18:56:25.722533+00:00",
+      "ig_handle": "@sanatanverse23",
+      "type": "event_explainer",
+      "needs_voice": true,
+      "event_id": "mokshada-ekadashi-geeta-jayanti-2026",
+      "event_date": "2026-12-20",
+      "event_name": "Mokshada Ekadashi & Geeta Jayanti",
+      "theme_id": null,
+      "deity": "Lord Vishnu & Shri Krishna",
+      "palette": "warm_temple",
+      "emblem": "vishnu",
+      "title": "Mokshada Ekadashi & Geeta Jayanti (मोक्षदा एकादशी एवं गीता जयंती)",
+      "headline_hi": "आज का दुर्लभ महासंयोग",
+      "subtitle_hi": "मोक्षदा एकादशी, गीता जयंती और वैकुंठ एकादशी का पावन दिन",
+      "points_hi": [
+        "श्रीमद्भगवद्गीता के ११वें अध्याय का पाठ करें",
+        "तुलसी के पास शुद्ध घी का दीपक जलाएँ",
+        "‘ॐ नमो भगवते वासुदेवाय’ का १०८ बार जाप करें"
+      ],
+      "closing_cta_hi": "कमेंट में लिखें — जय श्री कृष्णा 🙏",
+      "voice_script_hi": "क्या आप जानते हैं? २० दिसंबर को मोक्षदा एकादशी और गीता जयंती का बेहद दुर्लभ महासंयोग बन रहा है। इसी पावन दिन भगवान श्री कृष्ण ने अर्जुन को गीता का दिव्य ज्ञान दिया था। मान्यता है कि इस दिन किए गए तीन छोटे कार्य जीवन में अपार शांति और पुण्य लाते हैं। पहला, श्रीमद्भगवद्गीता के कुछ श्लोकों का श्रद्धा से पाठ करें। दूसरा, संध्या के समय तुलसी के पास शुद्ध घी का दीपक जलाएँ। और तीसरा, मन ही मन ॐ नमो भगवते वासुदेवाय का जाप करें। इस पावन जानकारी को अपने प्रियजनों के साथ साझा करें और कमेंट में प्रेम से लिखें — जय श्री कृष्णा।",
+      "recommended_song": "Achyutam Keshavam (Flute Lofi) — Traditional / Soft Devotional Flute",
+      "song_mood": "Soft flute / gentle temple ambience under Hindi voiceover",
+      "song_start_hint": "Keep music volume at 12–18% so the Hindi voice stays crystal clear",
+      "caption": "✨ मोक्षदा एकादशी एवं गीता जयंती (2026-12-20) ✨\n\nमोक्षदा एकादशी, गीता जयंती और वैकुंठ एकादशी का पावन दिन\n\n1. श्रीमद्भगवद्गीता के ११वें अध्याय का पाठ करें\n2. तुलसी के पास शुद्ध घी का दीपक जलाएँ\n3. ‘ॐ नमो भगवते वासुदेवाय’ का १०८ बार जाप करें\n\nकमेंट में लिखें — जय श्री कृष्णा 🙏\n\nFollow @sanatanverse23 for daily Bhakti, Mythology & Sacred Wisdom 🙏",
+      "hashtags": [
+        "#mokshada",
+        "#sanatanverse23",
+        "#sanatanverse",
+        "#hindufestival",
+        "#sanatandharma",
+        "#bhakti",
+        "#spirituality",
+        "#mythology",
+        "#devotional",
+        "#vedicwisdom",
+        "#reelsindia"
+      ],
+      "tags_text": "#mokshada #sanatanverse23 #sanatanverse #hindufestival #sanatandharma #bhakti #spirituality #mythology #devotional #vedicwisdom #reelsindia",
+      "full_description": "✨ मोक्षदा एकादशी एवं गीता जयंती (2026-12-20) ✨\n\nमोक्षदा एकादशी, गीता जयंती और वैकुंठ एकादशी का पावन दिन\n\n1. श्रीमद्भगवद्गीता के ११वें अध्याय का पाठ करें\n2. तुलसी के पास शुद्ध घी का दीपक जलाएँ\n3. ‘ॐ नमो भगवते वासुदेवाय’ का १०८ बार जाप करें\n\nकमेंट में लिखें — जय श्री कृष्णा 🙏\n\nFollow @sanatanverse23 for daily Bhakti, Mythology & Sacred Wisdom 🙏\n\n#mokshada #sanatanverse23 #sanatanverse #hindufestival #sanatandharma #bhakti #spirituality #mythology #devotional #vedicwisdom #reelsindia",
+      "min_duration_sec": 32,
+      "ai_enhanced_text": false,
+      "scene_prompts": [
+        "Epic cinematic Indian devotional art of Lord Shri Krishna giving divine Bhagavad Gita teachings (updesh) to warrior Arjuna on ornate golden chariot at Kurukshetra, radiant golden sunbeams, vertical 9:16, no text, no watermark",
+        "Glowing ancient open Bhagavad Gita sacred scripture resting on ornate wooden stand inside serene carved temple illuminated by golden light rays and warm brass diyas, ultra detailed, vertical 9:16, no text, no watermark",
+        "Traditional Indian devotee hands lighting a glowing pure ghee brass diya lamp beside sacred green Tulsi plant in temple courtyard at twilight, warm golden glow and petals, vertical 9:16, no text, no watermark",
+        "Majestic blue-skinned Lord Vishnu seated peacefully in radiant celestial Vaikuntha temple surrounded by blooming golden lotus flowers and divine cosmic light, vertical 9:16, no text, no watermark"
+      ],
+      "duration_sec": 54.6,
+      "video_size_mb": 6.82,
+      "voice_engine": "edge_tts_studio_enhanced (hi-IN-MadhurNeural)",
+      "thumbnail": "previews/2026-12-20-slot1-608cf9.jpg",
+      "video_preview": "previews/2026-12-20-slot1-608cf9.mp4",
+      "artifact_filename": "2026-12-20-slot1-608cf9.mp4",
+      "publish": {
+        "facebook": {
+          "platform": "facebook",
+          "status": "skipped",
+          "message": "Upload skipped by flag.",
+          "video_id": null
+        },
+        "instagram": {
+          "platform": "instagram",
+          "status": "staged_for_audio",
+          "message": "Ready for manual audio attach.",
+          "recommended_song": "Achyutam Keshavam (Flute Lofi) — Traditional / Soft Devotional Flute"
+        }
+      }
+    },
     {
       "id": "2026-12-20-slot1-f71983",
       "date": "2026-12-20",
