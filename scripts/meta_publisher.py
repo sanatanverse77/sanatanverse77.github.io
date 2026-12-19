@@ -130,7 +130,8 @@ def upload_facebook_draft(video_path: Path, spec: dict[str, Any]) -> dict[str, A
                     "access_token": token,
                     "title": title,
                     "description": description,
-                    "published": "false",  # Sends straight to unpublished drafts!
+                    "published": "false",
+                    "unpublished_content_type": "DRAFT",  # Required so it shows inside Meta Business Suite -> Drafts!
                 },
                 files={"source": (video_path.name, fh, "video/mp4")},
                 timeout=180,
