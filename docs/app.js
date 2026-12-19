@@ -161,6 +161,11 @@ function renderReels() {
             <div class="caption-preview">${escapeHtml(r.full_description || r.caption || "")}</div>
 
             <div class="copy-grid">
+              ${
+                r.publish?.facebook?.status !== "draft_uploaded" && r.video_preview
+                  ? `<button class="btn btn-draft" data-action="send-draft" data-id="${escapeHtml(r.id)}">📤 Send to FB Draft</button>`
+                  : ""
+              }
               <button class="btn btn-copy" data-action="title" data-id="${escapeHtml(r.id)}">Copy Title</button>
               <button class="btn btn-copy" data-action="caption" data-id="${escapeHtml(r.id)}">Copy Description</button>
               <button class="btn btn-copy" data-action="tags" data-id="${escapeHtml(r.id)}">Copy Tags</button>
@@ -176,6 +181,11 @@ function renderReels() {
             <div class="status-row">
               ${fbBadge(r.publish?.facebook)}
               ${igBadge(r.publish?.instagram)}
+              ${
+                r.publish?.facebook?.status === "error" && r.publish?.facebook?.message
+                  ? `<div class="fb-error-note">⚠️ ${escapeHtml(r.publish.facebook.message)}</div>`
+                  : ""
+              }
             </div>
           </div>
         </article>
@@ -208,6 +218,7 @@ document.getElementById("reelsGrid").addEventListener("click", (e) => {
   else if (act === "caption") copyText(reel.caption || "", "Description");
   else if (act === "tags") copyText(reel.tags_text || "", "Hashtags");
   else if (act === "song") copyText(reel.recommended_song || "", "Song name");
+  else if (act === "send-draft") sendSingleReelToFbDraft(reel, btn);
   else if (act === "all") {
     const bundle = `${reel.title}\n\n${reel.full_description || reel.caption}\n\nRecommended Song: ${reel.recommended_song}`;
     copyText(bundle, "Full Post Kit");
@@ -231,7 +242,86 @@ async function loadCatalog() {
 const GH_OWNER = "sanatanverse77";
 const GH_REPO = "sanatanverse77.github.io";
 const GH_WORKFLOW = "daily-reels.yml";
+const GH_DRAFT_WORKFLOW = "upload-draft.yml";
 const TOKEN_KEY = "sanatanverse_gh_pat";
+
+async function pollDraftRun(token, triggeredAtMs, btn, reelTitle) {
+  const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_DRAFT_WORKFLOW}/runs?event=workflow_dispatch&per_page=5`;
+  try {
+    const res = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const run = (data.workflow_runs || []).find(
+      (r) => new Date(r.created_at).getTime() >= triggeredAtMs - 15000
+    );
+    if (!run || run.status !== "completed") {
+      setTimeout(() => pollDraftRun(token, triggeredAtMs, btn, reelTitle), 5000);
+      return;
+    }
+    if (run.conclusion === "success") {
+      btn.textContent = "✓ Sent to FB Draft!";
+      showToast(`"${reelTitle}" uploaded to FB Drafts ✓`);
+      setTimeout(() => loadCatalog(), 3500);
+    } else {
+      btn.disabled = false;
+      btn.textContent = "📤 Retry FB Draft";
+      showToast("Draft upload failed — check status / Actions log");
+      setTimeout(() => loadCatalog(), 2500);
+    }
+  } catch {
+    btn.disabled = false;
+    btn.textContent = "📤 Send to FB Draft";
+  }
+}
+
+async function sendSingleReelToFbDraft(reel, btn) {
+  const token = getSavedToken();
+  if (!token) {
+    openModal();
+    setRunStatus("First paste & save your one-time GitHub Browser Key above, then click 'Send to FB Draft'.", "err");
+    tokenInput.focus();
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "⏳ Sending to FB Draft...";
+  const triggeredAtMs = Date.now();
+
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_DRAFT_WORKFLOW}/dispatches`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ref: "main",
+          inputs: { reel_id: reel.id },
+        }),
+      }
+    );
+    if (res.status === 204) {
+      showToast("Uploading to Facebook Drafts (~20–30s)...");
+      setTimeout(() => pollDraftRun(token, triggeredAtMs, btn, reel.title), 5000);
+      return;
+    }
+    btn.disabled = false;
+    btn.textContent = "📤 Send to FB Draft";
+    showToast(`Error triggering draft upload (HTTP ${res.status})`);
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = "📤 Send to FB Draft";
+    showToast(`Network error: ${err.message}`);
+  }
+}
 
 const modal = document.getElementById("generateModal");
 const openModalBtn = document.getElementById("openGenerateModalBtn");

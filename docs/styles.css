@@ -390,9 +390,36 @@ body {
 .status-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
   padding-top: 8px;
   border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.fb-error-note {
+  width: 100%;
+  font-size: 0.74rem;
+  color: #ffb4a2;
+  background: rgba(255, 106, 77, 0.10);
+  border: 1px solid rgba(255, 106, 77, 0.28);
+  border-radius: 8px;
+  padding: 6px 9px;
+}
+
+.btn-draft {
+  padding: 7px 12px;
+  font-size: 0.78rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ffeeb3, var(--gold), var(--gold-deep));
+  color: #181004;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-draft:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 .empty-state {
