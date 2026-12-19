@@ -160,6 +160,23 @@ function renderReels() {
 
             <div class="caption-preview">${escapeHtml(r.full_description || r.caption || "")}</div>
 
+            <div class="ig-kit">
+              <div class="ig-kit-head">
+                <span>📸 Instagram Ready Kit</span>
+                <span class="muted" style="font-size:0.7rem;text-transform:none;">Tap to copy &amp; upload</span>
+              </div>
+              <div class="ig-kit-btns">
+                <button class="btn-ig" data-action="ig-caption" data-id="${escapeHtml(r.id)}">📋 Copy IG Caption</button>
+                <button class="btn-ig" data-action="ig-tags" data-id="${escapeHtml(r.id)}"># Copy IG Tags</button>
+                <button class="btn-ig" data-action="ig-song" data-id="${escapeHtml(r.id)}">♪ Copy Song</button>
+                ${
+                  r.video_preview
+                    ? `<a class="btn-ig" href="${escapeHtml(r.video_preview)}" download="${escapeHtml(r.artifact_filename || `${r.id}.mp4`)}">⬇ Video</a>`
+                    : ""
+                }
+              </div>
+            </div>
+
             <div class="copy-grid">
               ${
                 r.publish?.facebook?.status !== "draft_uploaded" && r.video_preview
@@ -167,15 +184,8 @@ function renderReels() {
                   : ""
               }
               <button class="btn btn-copy" data-action="title" data-id="${escapeHtml(r.id)}">Copy Title</button>
-              <button class="btn btn-copy" data-action="caption" data-id="${escapeHtml(r.id)}">Copy Description</button>
-              <button class="btn btn-copy" data-action="tags" data-id="${escapeHtml(r.id)}">Copy Tags</button>
-              <button class="btn btn-copy" data-action="song" data-id="${escapeHtml(r.id)}">Copy Song</button>
+              <button class="btn btn-copy" data-action="caption" data-id="${escapeHtml(r.id)}">Copy FB Description</button>
               <button class="btn btn-copy" data-action="all" data-id="${escapeHtml(r.id)}">Copy All</button>
-              ${
-                r.video_preview
-                  ? `<a class="btn btn-copy" href="${escapeHtml(r.video_preview)}" download="${escapeHtml(r.artifact_filename || `${r.id}.mp4`)}">⬇ Download MP4</a>`
-                  : ""
-              }
             </div>
 
             <div class="status-row">
@@ -215,9 +225,15 @@ document.getElementById("reelsGrid").addEventListener("click", (e) => {
   if (!reel) return;
   const act = btn.dataset.action;
   if (act === "title") copyText(reel.title || "", "Title");
-  else if (act === "caption") copyText(reel.caption || "", "Description");
-  else if (act === "tags") copyText(reel.tags_text || "", "Hashtags");
-  else if (act === "song") copyText(reel.recommended_song || "", "Song name");
+  else if (act === "caption") copyText(reel.full_description || reel.caption || "", "FB Description");
+  else if (act === "tags" || act === "ig-tags") copyText(reel.tags_text || "", "Instagram Hashtags");
+  else if (act === "song" || act === "ig-song") copyText(reel.recommended_song || "", "Song name");
+  else if (act === "ig-caption") {
+    const cleanCaption = (reel.caption || "").trim();
+    const tags = (reel.tags_text || "").trim();
+    const igReady = tags ? `${cleanCaption}\n.\n.\n${tags}` : cleanCaption;
+    copyText(igReady, "Instagram Caption + Tags");
+  }
   else if (act === "send-draft") sendSingleReelToFbDraft(reel, btn);
   else if (act === "all") {
     const bundle = `${reel.title}\n\n${reel.full_description || reel.caption}\n\nRecommended Song: ${reel.recommended_song}`;

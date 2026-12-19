@@ -422,6 +422,53 @@ body {
   cursor: wait;
 }
 
+.ig-kit {
+  background: linear-gradient(135deg, rgba(193, 53, 132, 0.10), rgba(245, 96, 64, 0.08));
+  border: 1px solid rgba(225, 48, 108, 0.38);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ig-kit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffb6d2;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ig-kit-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-ig {
+  padding: 7px 11px;
+  font-size: 0.76rem;
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(225, 48, 108, 0.28), rgba(252, 175, 69, 0.22));
+  border: 1px solid rgba(225, 48, 108, 0.48);
+  color: #fff2f7;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-ig:hover {
+  border-color: #ff85b3;
+  background: linear-gradient(135deg, rgba(225, 48, 108, 0.42), rgba(252, 175, 69, 0.32));
+}
+
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
