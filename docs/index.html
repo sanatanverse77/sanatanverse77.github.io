@@ -26,11 +26,14 @@
         </div>
       </div>
       <div class="hero-actions">
-        <a href="https://business.facebook.com/latest/posts/drafts" target="_blank" rel="noopener" class="btn btn-gold">
+        <button type="button" id="openGenerateModalBtn" class="btn btn-gold btn-pulse">
+          ⚡ Generate Reel → FB Draft
+        </button>
+        <a href="https://business.facebook.com/latest/posts/drafts" target="_blank" rel="noopener" class="btn btn-outline">
           Open Meta Drafts
         </a>
         <a href="https://github.com/sanatanverse77/sanatanverse77.github.io/actions" target="_blank" rel="noopener" class="btn btn-outline">
-          Run Workflow
+          Actions Log
         </a>
       </div>
     </div>
@@ -126,6 +129,79 @@
     <span>© 2026 SanatanVerse Studio • Built for Facebook &amp; Instagram</span>
     <span class="muted">Daily Bhakti • Mythology • Sacred Wisdom</span>
   </footer>
+
+  <div class="modal-backdrop" id="generateModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">⚡ Generate Reel &amp; Send to FB Draft</h2>
+          <p class="muted">Triggers GitHub Actions immediately. Daily automatic 2× Reels (09:00 AM IST) continue as usual.</p>
+        </div>
+        <button type="button" id="closeGenerateModalBtn" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-grid">
+        <label class="field">
+          <span>How many Reels?</span>
+          <select id="genSlots" class="field-input">
+            <option value="1" selected>1 Reel (Fast • ~1.5 min)</option>
+            <option value="2">2 Reels (Full Batch • ~2.5 min)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Content Type</span>
+          <select id="genMode" class="field-input">
+            <option value="auto" selected>Auto (Upcoming Event → Devotional)</option>
+            <option value="event">Upcoming Event (Hindi Voice)</option>
+            <option value="devotional">Devotional Visual (Song Reel)</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="genSendDraft" checked />
+        <span>Automatically upload to <strong>Facebook Page Drafts</strong> (Meta Business Suite)</span>
+      </label>
+
+      <div class="token-box">
+        <div class="token-box-head">
+          <span>🔒 One-Time Browser Key (Saved locally on your device only)</span>
+          <span class="chip chip-subtle" id="tokenStatusChip">Not saved</span>
+        </div>
+        <div class="token-row">
+          <input type="password" id="ghTokenInput" class="field-input" placeholder="Paste GitHub Fine-Grained Token (Actions: Read &amp; Write)" autocomplete="off" />
+          <button type="button" id="saveTokenBtn" class="btn btn-copy">Save</button>
+          <button type="button" id="clearTokenBtn" class="btn btn-copy" title="Remove saved token">Clear</button>
+        </div>
+        <p class="tiny-hint">
+          Never stored on GitHub or shared anywhere. Create one once at
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Tokens</a>
+          → Repo: <code>sanatanverse77.github.io</code> → Permission: <strong>Actions: Read and write</strong>.
+        </p>
+      </div>
+
+      <div class="run-status" id="runStatusBox" hidden>
+        <div class="run-status-row">
+          <span class="status-dot" id="runStatusDot"></span>
+          <strong id="runStatusText">Starting GitHub Actions workflow...</strong>
+        </div>
+        <div class="run-status-links">
+          <a id="runLogLink" href="https://github.com/sanatanverse77/sanatanverse77.github.io/actions" target="_blank" rel="noopener">View Live Logs ↗</a>
+          <a href="https://business.facebook.com/latest/posts/drafts" target="_blank" rel="noopener">Open FB Drafts ↗</a>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="triggerGenerateBtn" class="btn btn-gold">
+          ⚡ Start Generation Now
+        </button>
+        <a href="https://github.com/sanatanverse77/sanatanverse77.github.io/actions/workflows/daily-reels.yml" target="_blank" rel="noopener" class="btn btn-outline">
+          Or Run on GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>

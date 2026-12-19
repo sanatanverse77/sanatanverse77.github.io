@@ -214,7 +214,7 @@ document.getElementById("reelsGrid").addEventListener("click", (e) => {
   }
 });
 
-async function init() {
+async function loadCatalog() {
   try {
     const res = await fetch(`data/catalog.json?v=${Date.now()}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -227,4 +227,194 @@ async function init() {
   renderReels();
 }
 
-init();
+// --- On-demand "Generate Reel -> FB Draft" trigger (uses localStorage token ONLY on user's device) ---
+const GH_OWNER = "sanatanverse77";
+const GH_REPO = "sanatanverse77.github.io";
+const GH_WORKFLOW = "daily-reels.yml";
+const TOKEN_KEY = "sanatanverse_gh_pat";
+
+const modal = document.getElementById("generateModal");
+const openModalBtn = document.getElementById("openGenerateModalBtn");
+const closeModalBtn = document.getElementById("closeGenerateModalBtn");
+const tokenInput = document.getElementById("ghTokenInput");
+const tokenStatusChip = document.getElementById("tokenStatusChip");
+const saveTokenBtn = document.getElementById("saveTokenBtn");
+const clearTokenBtn = document.getElementById("clearTokenBtn");
+const triggerBtn = document.getElementById("triggerGenerateBtn");
+const statusBox = document.getElementById("runStatusBox");
+const statusDot = document.getElementById("runStatusDot");
+const statusText = document.getElementById("runStatusText");
+const runLogLink = document.getElementById("runLogLink");
+
+let pollTimer = null;
+
+function getSavedToken() {
+  return (localStorage.getItem(TOKEN_KEY) || "").trim();
+}
+
+function syncTokenUI() {
+  const saved = getSavedToken();
+  if (saved) {
+    tokenInput.value = saved;
+    tokenStatusChip.textContent = "Saved on this browser ✓";
+    tokenStatusChip.className = "chip chip-emerald";
+  } else {
+    tokenInput.value = "";
+    tokenStatusChip.textContent = "Not saved";
+    tokenStatusChip.className = "chip chip-subtle";
+  }
+}
+
+function setRunStatus(text, stateClass = "", logUrl = "") {
+  statusBox.hidden = false;
+  statusText.textContent = text;
+  statusDot.className = `status-dot ${stateClass}`.trim();
+  if (logUrl) runLogLink.href = logUrl;
+}
+
+function openModal() {
+  syncTokenUI();
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function closeModal() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+openModalBtn?.addEventListener("click", openModal);
+closeModalBtn?.addEventListener("click", closeModal);
+modal?.addEventListener("click", (e) => {
+  if (e.target === modal) closeModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modal?.classList.contains("open")) closeModal();
+});
+
+saveTokenBtn?.addEventListener("click", () => {
+  const val = tokenInput.value.trim();
+  if (!val) {
+    showToast("Paste a GitHub token first");
+    return;
+  }
+  localStorage.setItem(TOKEN_KEY, val);
+  syncTokenUI();
+  showToast("Token saved locally in this browser!");
+});
+
+clearTokenBtn?.addEventListener("click", () => {
+  localStorage.removeItem(TOKEN_KEY);
+  syncTokenUI();
+  showToast("Saved token removed");
+});
+
+async function pollLatestRun(token, triggeredAtMs) {
+  clearTimeout(pollTimer);
+  const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/runs?event=workflow_dispatch&per_page=5`;
+  try {
+    const res = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+      },
+    });
+    if (!res.ok) throw new Error(`Status check failed (HTTP ${res.status})`);
+    const data = await res.json();
+    const run = (data.workflow_runs || []).find(
+      (r) => new Date(r.created_at).getTime() >= triggeredAtMs - 15000
+    );
+    if (!run) {
+      setRunStatus("Queued — waiting for GitHub runner to appear...", "");
+      pollTimer = setTimeout(() => pollLatestRun(token, triggeredAtMs), 6000);
+      return;
+    }
+
+    if (run.status !== "completed") {
+      setRunStatus(`Generating Reel (${run.status.replaceAll("_", " ")}) — usually ~1.5–2.5 min...`, "", run.html_url);
+      pollTimer = setTimeout(() => pollLatestRun(token, triggeredAtMs), 8000);
+      return;
+    }
+
+    if (run.conclusion === "success") {
+      setRunStatus("Done! Reel created, FB Draft triggered & Dashboard updating ✓", "ok", run.html_url);
+      showToast("Generation complete! Refreshing reels...");
+      setTimeout(() => loadCatalog(), 4000);
+      triggerBtn.disabled = false;
+      triggerBtn.textContent = "⚡ Start Generation Now";
+    } else {
+      setRunStatus(`Workflow finished with: ${run.conclusion}. Check live logs.`, "err", run.html_url);
+      triggerBtn.disabled = false;
+      triggerBtn.textContent = "⚡ Start Generation Now";
+    }
+  } catch (err) {
+    setRunStatus(`Could not poll status (${err.message}). Check Actions Log.`, "err");
+    triggerBtn.disabled = false;
+    triggerBtn.textContent = "⚡ Start Generation Now";
+  }
+}
+
+triggerBtn?.addEventListener("click", async () => {
+  const token = tokenInput.value.trim() || getSavedToken();
+  if (!token) {
+    setRunStatus("Paste & save your one-time GitHub Fine-Grained Token above, or click 'Or Run on GitHub ↗'.", "err");
+    tokenInput.focus();
+    return;
+  }
+  localStorage.setItem(TOKEN_KEY, token);
+  syncTokenUI();
+
+  const slots = document.getElementById("genSlots").value;
+  const mode = document.getElementById("genMode").value;
+  const sendDraft = document.getElementById("genSendDraft").checked;
+  const triggeredAtMs = Date.now();
+
+  triggerBtn.disabled = true;
+  triggerBtn.textContent = "⏳ Starting...";
+  setRunStatus("Sending request to GitHub Actions...", "");
+
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/dispatches`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ref: "main",
+          inputs: {
+            slots,
+            mode,
+            skip_upload: !sendDraft,
+          },
+        }),
+      }
+    );
+
+    if (res.status === 204) {
+      showToast("Generation started on GitHub Actions!");
+      setRunStatus("Triggered! Waiting for GitHub runner to start...", "");
+      pollTimer = setTimeout(() => pollLatestRun(token, triggeredAtMs), 5000);
+      return;
+    }
+
+    const errText = await res.text();
+    let msg = `GitHub API error (${res.status})`;
+    try {
+      const parsed = JSON.parse(errText);
+      if (parsed.message) msg = `${msg}: ${parsed.message}`;
+    } catch {}
+    setRunStatus(msg, "err");
+    triggerBtn.disabled = false;
+    triggerBtn.textContent = "⚡ Start Generation Now";
+  } catch (err) {
+    setRunStatus(`Network error: ${err.message}`, "err");
+    triggerBtn.disabled = false;
+    triggerBtn.textContent = "⚡ Start Generation Now";
+  }
+});
+
+loadCatalog();
