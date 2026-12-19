@@ -47,20 +47,28 @@ def _to_data_uri(content: bytes, mime: str = "image/jpeg") -> str:
     return f"data:{mime};base64,{b64}"
 
 
-def _fetch_cloudflare_flux(prompt: str, out_path: Path) -> str | None:
+def _fetch_cloudflare_flux(prompt: str, out_path: Path, seed: int = 42) -> str | None:
     acc_id = os.environ.get("CF_ACCOUNT_ID", "").strip()
     token = os.environ.get("CF_API_TOKEN", "").strip()
     if not acc_id or not token:
         return None
-    url = f"https://api.cloudflare.com/client/v4/accounts/{acc_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+
+    # Primary: FLUX.1-schnell (fast, ultra-sharp vertical 9:16)
+    flux_url = f"https://api.cloudflare.com/client/v4/accounts/{acc_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
     try:
         resp = requests.post(
-            url,
-            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-            json={"prompt": prompt, "num_steps": 6},
-            timeout=45,
+            flux_url,
+            headers=headers,
+            json={"prompt": prompt, "steps": 4, "width": 768, "height": 1344, "seed": seed},
+            timeout=55,
         )
         if resp.status_code == 200:
+            ct = resp.headers.get("Content-Type", "")
+            if ct.startswith("image/"):
+                out_path.write_bytes(resp.content)
+                print(f"[visuals] CF FLUX image OK ({len(resp.content)//1024} KB)")
+                return _to_data_uri(resp.content, ct.split(";")[0])
             data = resp.json()
             img_b64 = data.get("result", {}).get("image")
             if img_b64:
@@ -68,8 +76,29 @@ def _fetch_cloudflare_flux(prompt: str, out_path: Path) -> str | None:
                 out_path.write_bytes(raw)
                 print(f"[visuals] CF FLUX image OK ({len(raw)//1024} KB)")
                 return f"data:image/jpeg;base64,{img_b64}"
+            print(f"[visuals] CF FLUX 200 but missing image: {resp.text[:220]}")
+        else:
+            print(f"[visuals] CF FLUX HTTP {resp.status_code}: {resp.text[:240]}")
     except Exception as exc:
-        print(f"[visuals] Cloudflare FLUX failed: {exc}")
+        print(f"[visuals] Cloudflare FLUX exception: {exc}")
+
+    # Secondary fallback on same free Cloudflare account: SDXL
+    sdxl_url = f"https://api.cloudflare.com/client/v4/accounts/{acc_id}/ai/run/@cf/stabilityai/stable-diffusion-xl-base-1.0"
+    try:
+        resp = requests.post(
+            sdxl_url,
+            headers=headers,
+            json={"prompt": prompt, "width": 768, "height": 1344},
+            timeout=60,
+        )
+        if resp.status_code == 200 and resp.headers.get("Content-Type", "").startswith("image/") and len(resp.content) > 20000:
+            out_path.write_bytes(resp.content)
+            mime = resp.headers.get("Content-Type", "image/png").split(";")[0]
+            print(f"[visuals] CF SDXL image OK ({len(resp.content)//1024} KB)")
+            return _to_data_uri(resp.content, mime)
+        print(f"[visuals] CF SDXL HTTP {resp.status_code}: {resp.text[:200]}")
+    except Exception as exc:
+        print(f"[visuals] Cloudflare SDXL exception: {exc}")
     return None
 
 
@@ -129,7 +158,7 @@ def _fetch_scene_artwork(prompt: str, seed: int, out_path: Path) -> str | None:
         return None
     # Try best free providers in order
     return (
-        _fetch_cloudflare_flux(prompt, out_path)
+        _fetch_cloudflare_flux(prompt, out_path, seed=seed)
         or _fetch_huggingface_image(prompt, out_path)
         or _fetch_pollinations_image(prompt, seed, out_path)
     )
