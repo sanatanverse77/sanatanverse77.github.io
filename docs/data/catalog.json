@@ -1,9 +1,9 @@
 {
-  "last_updated_ist": "2026-12-23 09:48 IST",
+  "last_updated_ist": "2026-12-23 12:26 IST",
   "stats": {
-    "total_generated": 6,
+    "total_generated": 4,
     "event_reels": 0,
-    "devotional_reels": 6,
+    "devotional_reels": 4,
     "fb_drafts_uploaded": 0
   },
   "upcoming_events": [
@@ -407,154 +407,6 @@
           "status": "staged_for_audio",
           "message": "Ready in Dashboard! Open video, copy caption/tags, and attach recommended song in Instagram/Meta Business Suite.",
           "recommended_song": "Ganga Aarti (Flute + Temple Bells)"
-        }
-      }
-    },
-    {
-      "id": "2026-12-21-slot2-9b70ed",
-      "date": "2026-12-21",
-      "slot": 2,
-      "created_at_ist": "2026-12-21 09:54 IST",
-      "created_at_utc": "2026-12-21T04:24:03.828227+00:00",
-      "expires_at_utc": "2026-12-23T04:24:03.828227+00:00",
-      "ig_handle": "@sanatanverse23",
-      "type": "devotional_visual",
-      "needs_voice": false,
-      "event_id": null,
-      "event_date": null,
-      "event_name": null,
-      "theme_id": "krishna-bansuri-moonlight",
-      "deity": "Lord Shri Krishna",
-      "palette": "royal_indigo",
-      "emblem": "krishna",
-      "title": "Shri Krishna & The Eternal Flute",
-      "headline_hi": "राधे कृष्ण",
-      "subtitle_hi": "मुरली मनोहर — अनंत शांति",
-      "points_hi": [
-        "हरे कृष्ण हरे राम",
-        "प्रेम ही सर्वोच्च धर्म है",
-        "मन की शांति — श्री कृष्ण की शरण"
-      ],
-      "closing_cta_hi": "कमेंट करें — Radhe Radhe 🙏✨",
-      "voice_script_hi": "",
-      "recommended_song": "Achyutam Keshavam (Flute Slowed + Reverb)",
-      "song_mood": "Calm, soothing night flute & soft pads",
-      "song_start_hint": "Loop the soft bansuri intro for peaceful retention",
-      "caption": "जिस मन में कृष्ण की बाँसुरी गूँजती है, वहाँ कोई चिंता टिक नहीं सकती।\n\nIn the silence of devotion, the divine flute reminds the soul of eternal peace.\n\nComment: Radhe Radhe 🙏✨\nFollow @sanatanverse23 for daily devotional visuals & Sanatan stories ✨",
-      "hashtags": [
-        "#radhekrishna",
-        "#krishnalove",
-        "#bansuri",
-        "#vrindavan",
-        "#shrikrishna",
-        "#harekrishna",
-        "#peacefulbhakti",
-        "#sanatanverse23",
-        "#krishnastatus",
-        "#spiritual"
-      ],
-      "tags_text": "#radhekrishna #krishnalove #bansuri #vrindavan #shrikrishna #harekrishna #peacefulbhakti #sanatanverse23 #krishnastatus #spiritual",
-      "full_description": "जिस मन में कृष्ण की बाँसुरी गूँजती है, वहाँ कोई चिंता टिक नहीं सकती।\n\nIn the silence of devotion, the divine flute reminds the soul of eternal peace.\n\nComment: Radhe Radhe 🙏✨\nFollow @sanatanverse23 for daily devotional visuals & Sanatan stories ✨\n\n#radhekrishna #krishnalove #bansuri #vrindavan #shrikrishna #harekrishna #peacefulbhakti #sanatanverse23 #krishnastatus #spiritual",
-      "min_duration_sec": 32,
-      "ai_enhanced_text": false,
-      "scene_prompts": [
-        "Serene cinematic painting of blue-skinned Lord Shri Krishna with glowing peacock feather crown playing golden bansuri flute beside Yamuna river under glowing full moon in Vrindavan, golden fireflies, royal indigo cosmic sky, vertical 9:16, no text, no watermark",
-        "Divine glowing golden peacock feather and sacred bamboo flute resting on lotus petals beside shimmering moonlit Yamuna waters, mystical peaceful spiritual art, vertical 9:16, no text, no watermark",
-        "Lord Shri Krishna giving wise teachings to warrior Arjuna on ornate golden chariot in Kurukshetra with glowing golden sunbeams breaking through dramatic clouds, epic Bhagavad Gita art, vertical 9:16, no text, no watermark",
-        "Radha and Krishna standing peacefully under blooming kadamba tree at twilight in Vrindavan, warm golden lanterns and floating glowing petals, reverent Indian devotional digital art, vertical 9:16, no text, no watermark"
-      ],
-      "duration_sec": 32.0,
-      "video_size_mb": 9.18,
-      "voice_engine": "ambient_tanpura_pad (add recommended trending song)",
-      "thumbnail": "previews/2026-12-21-slot2-9b70ed.jpg",
-      "video_preview": "previews/2026-12-21-slot2-9b70ed.mp4",
-      "artifact_filename": "2026-12-21-slot2-9b70ed.mp4",
-      "publish": {
-        "facebook": {
-          "platform": "facebook",
-          "status": "error",
-          "message": "Error validating access token: Session has expired on Saturday, 19-Dec-26 11:00:00 PST. The current time is Sunday, 20-Dec-26 20:24:35 PST.",
-          "video_id": null
-        },
-        "instagram": {
-          "platform": "instagram",
-          "status": "staged_for_audio",
-          "message": "Ready in Dashboard! Open video, copy caption/tags, and attach recommended song in Instagram/Meta Business Suite.",
-          "recommended_song": "Achyutam Keshavam (Flute Slowed + Reverb)"
-        }
-      }
-    },
-    {
-      "id": "2026-12-21-slot1-a679cb",
-      "date": "2026-12-21",
-      "slot": 1,
-      "created_at_ist": "2026-12-21 09:53 IST",
-      "created_at_utc": "2026-12-21T04:23:30.458152+00:00",
-      "expires_at_utc": "2026-12-23T04:23:30.458152+00:00",
-      "ig_handle": "@sanatanverse23",
-      "type": "devotional_visual",
-      "needs_voice": false,
-      "event_id": null,
-      "event_date": null,
-      "event_name": null,
-      "theme_id": "maa-durga-shakti-flame",
-      "deity": "Maa Durga / Kali",
-      "palette": "crimson_cosmic",
-      "emblem": "shakti",
-      "title": "Maa Shakti — Flame Within",
-      "headline_hi": "जय माता दी",
-      "subtitle_hi": "आदिशक्ति — अजेय ऊर्जा",
-      "points_hi": [
-        "या देवी सर्वभूतेषु",
-        "शक्ति • साहस • करुणा",
-        "हर बाधा पर विजय"
-      ],
-      "closing_cta_hi": "कमेंट करें — Jai Mata Di 🔥🙏",
-      "voice_script_hi": "",
-      "recommended_song": "Aigiri Nandini (Epic Cinematic Remix)",
-      "song_mood": "Powerful rhythmic Sanskrit stotram",
-      "song_start_hint": "Start right before the high-energy beat drop",
-      "caption": "जिसके साथ माँ शक्ति का आशीर्वाद है, उसके आगे हर अंधकार छोटा पड़ जाता है।\n\nFierce compassion and timeless grace — the eternal flame of Adi Shakti.\n\nComment: Jai Mata Di 🔥🙏\nFollow @sanatanverse23 for daily devotional visuals & Sanatan stories ✨",
-      "hashtags": [
-        "#jaimatadi",
-        "#maadurga",
-        "#shakti",
-        "#aigirinandini",
-        "#adishakti",
-        "#navratri",
-        "#hindumythology",
-        "#sanatanverse23",
-        "#devotionalreels",
-        "#bhakti"
-      ],
-      "tags_text": "#jaimatadi #maadurga #shakti #aigirinandini #adishakti #navratri #hindumythology #sanatanverse23 #devotionalreels #bhakti",
-      "full_description": "जिसके साथ माँ शक्ति का आशीर्वाद है, उसके आगे हर अंधकार छोटा पड़ जाता है।\n\nFierce compassion and timeless grace — the eternal flame of Adi Shakti.\n\nComment: Jai Mata Di 🔥🙏\nFollow @sanatanverse23 for daily devotional visuals & Sanatan stories ✨\n\n#jaimatadi #maadurga #shakti #aigirinandini #adishakti #navratri #hindumythology #sanatanverse23 #devotionalreels #bhakti",
-      "min_duration_sec": 32,
-      "ai_enhanced_text": false,
-      "scene_prompts": [
-        "Majestic cinematic devotional artwork of Goddess Maa Durga adorned in crimson red and gold saree with radiant golden crown and glowing aura riding regal lion against dramatic crimson sunset clouds, ultra detailed, vertical 9:16, no text, no watermark",
-        "Glowing sacred golden trident and lotus surrounded by swirling saffron flames and drifting golden embers in dark mystical temple atmosphere, cinematic Indian art, vertical 9:16, no text, no watermark",
-        "Warm glowing earthen lamps and bright red hibiscus flowers offered before serene radiant Maa Durga temple shrine, rich sacred golden lighting, vertical 9:16, no text, no watermark",
-        "Divine cosmic silhouette of Goddess Adi Shakti meditating within radiant golden mandala halo surrounded by starry crimson nebula, reverent spiritual painting, vertical 9:16, no text, no watermark"
-      ],
-      "duration_sec": 32.0,
-      "video_size_mb": 6.88,
-      "voice_engine": "ambient_tanpura_pad (add recommended trending song)",
-      "thumbnail": "previews/2026-12-21-slot1-a679cb.jpg",
-      "video_preview": "previews/2026-12-21-slot1-a679cb.mp4",
-      "artifact_filename": "2026-12-21-slot1-a679cb.mp4",
-      "publish": {
-        "facebook": {
-          "platform": "facebook",
-          "status": "error",
-          "message": "Error validating access token: Session has expired on Saturday, 19-Dec-26 11:00:00 PST. The current time is Sunday, 20-Dec-26 20:24:03 PST.",
-          "video_id": null
-        },
-        "instagram": {
-          "platform": "instagram",
-          "status": "staged_for_audio",
-          "message": "Ready in Dashboard! Open video, copy caption/tags, and attach recommended song in Instagram/Meta Business Suite.",
-          "recommended_song": "Aigiri Nandini (Epic Cinematic Remix)"
         }
       }
     }
