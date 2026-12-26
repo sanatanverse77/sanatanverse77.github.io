@@ -1,9 +1,9 @@
 {
-  "last_updated_ist": "2026-12-26 09:42 IST",
+  "last_updated_ist": "2026-12-26 12:18 IST",
   "stats": {
-    "total_generated": 6,
+    "total_generated": 4,
     "event_reels": 0,
-    "devotional_reels": 6,
+    "devotional_reels": 4,
     "fb_drafts_uploaded": 0
   },
   "upcoming_events": [
@@ -407,154 +407,6 @@
           "status": "staged_for_audio",
           "message": "Ready in Dashboard! Open video, copy caption/tags, and attach recommended song in Instagram/Meta Business Suite.",
           "recommended_song": "Ganga Aarti (Flute + Temple Bells)"
-        }
-      }
-    },
-    {
-      "id": "2026-12-24-slot2-f62d27",
-      "date": "2026-12-24",
-      "slot": 2,
-      "created_at_ist": "2026-12-24 09:50 IST",
-      "created_at_utc": "2026-12-24T04:20:50.108543+00:00",
-      "expires_at_utc": "2026-12-26T04:20:50.108543+00:00",
-      "ig_handle": "@sanatanverse23",
-      "type": "devotional_visual",
-      "needs_voice": false,
-      "event_id": null,
-      "event_date": null,
-      "event_name": null,
-      "theme_id": "maa-durga-shakti-flame",
-      "deity": "Maa Durga / Kali",
-      "palette": "crimson_cosmic",
-      "emblem": "shakti",
-      "title": "Maa Shakti — Flame Within",
-      "headline_hi": "जय माता दी",
-      "subtitle_hi": "आदिशक्ति — अजेय ऊर्जा",
-      "points_hi": [
-        "या देवी सर्वभूतेषु",
-        "शक्ति • साहस • करुणा",
-        "हर बाधा पर विजय"
-      ],
-      "closing_cta_hi": "कमेंट करें — Jai Mata Di 🔥🙏",
-      "voice_script_hi": "",
-      "recommended_song": "Aigiri Nandini (Epic Cinematic Remix)",
-      "song_mood": "Powerful rhythmic Sanskrit stotram",
-      "song_start_hint": "Start right before the high-energy beat drop",
-      "caption": "जिसके साथ माँ शक्ति का आशीर्वाद है, उसके आगे हर अंधकार छोटा पड़ जाता है।\n\nFierce compassion and timeless grace — the eternal flame of Adi Shakti.\n\nComment: Jai Mata Di 🔥🙏\nFollow @sanatanverse23 for daily devotional visuals & Sanatan stories ✨",
-      "hashtags": [
-        "#jaimatadi",
-        "#maadurga",
-        "#shakti",
-        "#aigirinandini",
-        "#adishakti",
-        "#navratri",
-        "#hindumythology",
-        "#sanatanverse23",
-        "#devotionalreels",
-        "#bhakti"
-      ],
-      "tags_text": "#jaimatadi #maadurga #shakti #aigirinandini #adishakti #navratri #hindumythology #sanatanverse23 #devotionalreels #bhakti",
-      "full_description": "जिसके साथ माँ शक्ति का आशीर्वाद है, उसके आगे हर अंधकार छोटा पड़ जाता है।\n\nFierce compassion and timeless grace — the eternal flame of Adi Shakti.\n\nComment: Jai Mata Di 🔥🙏\nFollow @sanatanverse23 for daily devotional visuals & Sanatan stories ✨\n\n#jaimatadi #maadurga #shakti #aigirinandini #adishakti #navratri #hindumythology #sanatanverse23 #devotionalreels #bhakti",
-      "min_duration_sec": 32,
-      "ai_enhanced_text": false,
-      "scene_prompts": [
-        "Majestic cinematic devotional artwork of Goddess Maa Durga adorned in crimson red and gold saree with radiant golden crown and glowing aura riding regal lion against dramatic crimson sunset clouds, ultra detailed, vertical 9:16, no text, no watermark",
-        "Glowing sacred golden trident and lotus surrounded by swirling saffron flames and drifting golden embers in dark mystical temple atmosphere, cinematic Indian art, vertical 9:16, no text, no watermark",
-        "Warm glowing earthen lamps and bright red hibiscus flowers offered before serene radiant Maa Durga temple shrine, rich sacred golden lighting, vertical 9:16, no text, no watermark",
-        "Divine cosmic silhouette of Goddess Adi Shakti meditating within radiant golden mandala halo surrounded by starry crimson nebula, reverent spiritual painting, vertical 9:16, no text, no watermark"
-      ],
-      "duration_sec": 32.0,
-      "video_size_mb": 7.61,
-      "voice_engine": "ambient_tanpura_pad (add recommended trending song)",
-      "thumbnail": "previews/2026-12-24-slot2-f62d27.jpg",
-      "video_preview": "previews/2026-12-24-slot2-f62d27.mp4",
-      "artifact_filename": "2026-12-24-slot2-f62d27.mp4",
-      "publish": {
-        "facebook": {
-          "platform": "facebook",
-          "status": "error",
-          "message": "Error validating access token: Session has expired on Saturday, 19-Dec-26 11:00:00 PST. The current time is Wednesday, 23-Dec-26 20:21:21 PST.",
-          "video_id": null
-        },
-        "instagram": {
-          "platform": "instagram",
-          "status": "staged_for_audio",
-          "message": "Ready in Dashboard! Open video, copy caption/tags, and attach recommended song in Instagram/Meta Business Suite.",
-          "recommended_song": "Aigiri Nandini (Epic Cinematic Remix)"
-        }
-      }
-    },
-    {
-      "id": "2026-12-24-slot1-ab9f68",
-      "date": "2026-12-24",
-      "slot": 1,
-      "created_at_ist": "2026-12-24 09:50 IST",
-      "created_at_utc": "2026-12-24T04:20:17.592071+00:00",
-      "expires_at_utc": "2026-12-26T04:20:17.592071+00:00",
-      "ig_handle": "@sanatanverse23",
-      "type": "devotional_visual",
-      "needs_voice": false,
-      "event_id": null,
-      "event_date": null,
-      "event_name": null,
-      "theme_id": "maa-durga-shakti-flame",
-      "deity": "Maa Durga / Kali",
-      "palette": "crimson_cosmic",
-      "emblem": "shakti",
-      "title": "Maa Shakti — Flame Within",
-      "headline_hi": "जय माता दी",
-      "subtitle_hi": "आदिशक्ति — अजेय ऊर्जा",
-      "points_hi": [
-        "या देवी सर्वभूतेषु",
-        "शक्ति • साहस • करुणा",
-        "हर बाधा पर विजय"
-      ],
-      "closing_cta_hi": "कमेंट करें — Jai Mata Di 🔥🙏",
-      "voice_script_hi": "",
-      "recommended_song": "Aigiri Nandini (Epic Cinematic Remix)",
-      "song_mood": "Powerful rhythmic Sanskrit stotram",
-      "song_start_hint": "Start right before the high-energy beat drop",
-      "caption": "जिसके साथ माँ शक्ति का आशीर्वाद है, उसके आगे हर अंधकार छोटा पड़ जाता है।\n\nFierce compassion and timeless grace — the eternal flame of Adi Shakti.\n\nComment: Jai Mata Di 🔥🙏\nFollow @sanatanverse23 for daily devotional visuals & Sanatan stories ✨",
-      "hashtags": [
-        "#jaimatadi",
-        "#maadurga",
-        "#shakti",
-        "#aigirinandini",
-        "#adishakti",
-        "#navratri",
-        "#hindumythology",
-        "#sanatanverse23",
-        "#devotionalreels",
-        "#bhakti"
-      ],
-      "tags_text": "#jaimatadi #maadurga #shakti #aigirinandini #adishakti #navratri #hindumythology #sanatanverse23 #devotionalreels #bhakti",
-      "full_description": "जिसके साथ माँ शक्ति का आशीर्वाद है, उसके आगे हर अंधकार छोटा पड़ जाता है।\n\nFierce compassion and timeless grace — the eternal flame of Adi Shakti.\n\nComment: Jai Mata Di 🔥🙏\nFollow @sanatanverse23 for daily devotional visuals & Sanatan stories ✨\n\n#jaimatadi #maadurga #shakti #aigirinandini #adishakti #navratri #hindumythology #sanatanverse23 #devotionalreels #bhakti",
-      "min_duration_sec": 32,
-      "ai_enhanced_text": false,
-      "scene_prompts": [
-        "Majestic cinematic devotional artwork of Goddess Maa Durga adorned in crimson red and gold saree with radiant golden crown and glowing aura riding regal lion against dramatic crimson sunset clouds, ultra detailed, vertical 9:16, no text, no watermark",
-        "Glowing sacred golden trident and lotus surrounded by swirling saffron flames and drifting golden embers in dark mystical temple atmosphere, cinematic Indian art, vertical 9:16, no text, no watermark",
-        "Warm glowing earthen lamps and bright red hibiscus flowers offered before serene radiant Maa Durga temple shrine, rich sacred golden lighting, vertical 9:16, no text, no watermark",
-        "Divine cosmic silhouette of Goddess Adi Shakti meditating within radiant golden mandala halo surrounded by starry crimson nebula, reverent spiritual painting, vertical 9:16, no text, no watermark"
-      ],
-      "duration_sec": 32.0,
-      "video_size_mb": 8.7,
-      "voice_engine": "ambient_tanpura_pad (add recommended trending song)",
-      "thumbnail": "previews/2026-12-24-slot1-ab9f68.jpg",
-      "video_preview": "previews/2026-12-24-slot1-ab9f68.mp4",
-      "artifact_filename": "2026-12-24-slot1-ab9f68.mp4",
-      "publish": {
-        "facebook": {
-          "platform": "facebook",
-          "status": "error",
-          "message": "Error validating access token: Session has expired on Saturday, 19-Dec-26 11:00:00 PST. The current time is Wednesday, 23-Dec-26 20:20:49 PST.",
-          "video_id": null
-        },
-        "instagram": {
-          "platform": "instagram",
-          "status": "staged_for_audio",
-          "message": "Ready in Dashboard! Open video, copy caption/tags, and attach recommended song in Instagram/Meta Business Suite.",
-          "recommended_song": "Aigiri Nandini (Epic Cinematic Remix)"
         }
       }
     }
